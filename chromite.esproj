@@ -15,11 +15,7 @@
     <Folder Include="src\app\infrastructure\api\" />
     <Folder Include="src\app\infrastructure\interceptors\" />
     <Folder Include="src\app\infrastructure\persistence\" />
-    <Folder Include="src\app\presentation\layout\" />
     <Folder Include="src\app\presentation\shared\" />
-    <Folder Include="src\app\presentation\pages\" />
-    <Folder Include="src\assets\" />
     <Folder Include="src\environments\" />
-    <Folder Include="tests\" />
   </ItemGroup>
 </Project>
