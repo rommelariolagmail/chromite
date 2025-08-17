@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
     standalone: true,
     selector: 'app-footer',
     template: `<div class="layout-footer">
-        Boiler plate by ipis
+        Angular boiler plate by ipis
     </div>`
 })
 export class AppFooter {}
