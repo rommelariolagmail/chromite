@@ -8,7 +8,18 @@
     <BuildOutputFolder>$(MSBuildProjectDirectory)\dist\chromite\browser\</BuildOutputFolder>
   </PropertyGroup>
   <ItemGroup>
+    <Folder Include="src\app\application\dtos\" />
+    <Folder Include="src\app\application\mappings\" />
+    <Folder Include="src\app\application\validations\" />
+    <Folder Include="src\app\domain\entities\" />
+    <Folder Include="src\app\infrastructure\api\" />
+    <Folder Include="src\app\infrastructure\interceptors\" />
+    <Folder Include="src\app\infrastructure\persistence\" />
+    <Folder Include="src\app\presentation\layout\" />
+    <Folder Include="src\app\presentation\shared\" />
+    <Folder Include="src\app\presentation\pages\" />
     <Folder Include="src\assets\" />
+    <Folder Include="src\environments\" />
     <Folder Include="tests\" />
   </ItemGroup>
 </Project>
