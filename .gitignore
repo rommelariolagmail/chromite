@@ -42,3 +42,6 @@ testem.log
 Thumbs.db
 /.vs
 /obj
+/chromite.esproj.user
+/chromite.esproj.user
+/chromite.esproj.user

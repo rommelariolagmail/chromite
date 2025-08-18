@@ -11,9 +11,10 @@
     <Folder Include="src\app\application\dtos\" />
     <Folder Include="src\app\application\mappings\" />
     <Folder Include="src\app\application\validations\" />
-    <Folder Include="src\app\domain\entities\" />
+    <Folder Include="src\app\domain\constants\" />
     <Folder Include="src\app\infrastructure\api\" />
     <Folder Include="src\app\infrastructure\interceptors\" />
+    <Folder Include="src\app\infrastructure\repositories\" />
     <Folder Include="src\app\infrastructure\persistence\" />
     <Folder Include="src\app\presentation\shared\" />
     <Folder Include="src\environments\" />
