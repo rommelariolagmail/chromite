@@ -1,42 +1,18 @@
 import { Injectable } from '@angular/core';
-import { Apollo } from 'apollo-angular';
-import gql from 'graphql-tag';
-import { UpsertWalletCommand } from '../commands/upsert.wallet.command';
+import { MediatorService } from '../services/mediator.service';
+import { UpsertWalletCommand } from '../commands/upsert-wallet.command';
 
-const UPSERT_WALLET = gql`
-  mutation UpsertWallet(
-    $walletId: ID
-    $userId: ID!
-    $accountId: ID!
-    $currencyCode: String!
-    $balance: Float!
-  ) {
-    upsertWallet(
-      input: {
-        walletId: $walletId
-        userId: $userId
-        accountId: $accountId
-        currencyCode: $currencyCode
-        balance: $balance
-      }
-    ) {
-      walletId
-      userId
-      accountId
-      currencyCode
-      balance
-    }
-  }
-`;
-
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class UpsertWalletHandler {
-  constructor(private readonly apollo: Apollo) { }
+  constructor(private mediator: MediatorService) { }
 
-  handle(command: UpsertWalletCommand) {
-    return this.apollo.mutate({
-      mutation: UPSERT_WALLET,
-      variables: command,
-    });
+  upsertWallet(command: UpsertWalletCommand) {
+    const gqlMutation = `
+      mutation($walletId: Long, $userId: Long!, $accountId: Long!, $currencyCode: String!, $balance: Decimal!) {
+        upsertWallet(walletId: $walletId, userId: $userId, accountId: $accountId, currencyCode: $currencyCode, balance: $balance) {
+          data { walletId userId accountId currencyCode balance }
+        }
+      }`;
+    return this.mediator.sendCommand(gqlMutation, command);
   }
 }

@@ -1,32 +1,18 @@
 import { Injectable } from '@angular/core';
-import { Apollo } from 'apollo-angular';
-import gql from 'graphql-tag';
-import { DeleteWalletCommand } from '../commands/delete.wallet.command';
+import { MediatorService } from '../services/mediator.service';
+import { DeleteWalletCommand } from '../commands/delete-wallet.command';
 
-const DELETE_WALLET = gql`
-  mutation DeleteWallet(
-    $id: ID!
-  ) {
-    deleteWallet(
-      input: {
-        id: $id
-      }
-    ) {
-      id
-      isDeleted
-      isLocked
-    }
-  }
-`;
-
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class DeleteWalletHandler {
-  constructor(private readonly apollo: Apollo) { }
+  constructor(private mediator: MediatorService) { }
 
-  handle(command: DeleteWalletCommand) {
-    return this.apollo.mutate({
-      mutation: DELETE_WALLET,
-      variables: command,
-    });
+  deleteWallet(command: DeleteWalletCommand) {
+    const gqlMutation = `
+      mutation($id: Long!) {
+        deleteWallet(id: $id) {
+          data { id isDeleted isLocked }
+        }
+      }`;
+    return this.mediator.sendCommand(gqlMutation, command);
   }
 }
