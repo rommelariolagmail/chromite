@@ -14,6 +14,7 @@ export class GetWalletsHandler {
       id
       balance
       currencyCode
+      isDeleted
     }
     success
   }
