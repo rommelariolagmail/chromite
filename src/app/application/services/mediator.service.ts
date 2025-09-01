@@ -1,21 +1,27 @@
 import { Injectable } from '@angular/core';
-import { Apollo, gql } from 'apollo-angular';
+import { Apollo, gql, QueryRef, MutationResult } from 'apollo-angular';
+import { Observable } from 'rxjs';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class MediatorService {
   constructor(private apollo: Apollo) { }
 
-  sendQuery<T>(query: string, variables?: any) {
-    return this.apollo.watchQuery<T>({
-      query: gql`${query}`,
-      variables
-    }).valueChanges;
+  // Query (CQRS: Query)
+  sendQuery<T>(query: string, variables?: Record<string, any>): Observable<T> {
+    const ref: QueryRef<T> = this.apollo.watchQuery<T>({
+      // @ts-expect-error Apollo types mismatch workaround
+      query: gql`${query}`,   // ✅ query
+      variables,
+    });
+    return ref.valueChanges as Observable<T>;
   }
 
-  sendCommand<T>(mutation: string, variables?: any) {
+  // Command (CQRS: Command = Mutation)
+  sendCommand<T>(mutation: string, variables?: Record<string, any>): Observable<MutationResult<T>> {
     return this.apollo.mutate<T>({
-      mutation: gql`${mutation}`,
-      variables
+      // @ts-expect-error Apollo types mismatch workaround
+      mutation: gql`${mutation}`,   // ✅ mutation
+      variables,
     });
   }
 }

@@ -8,11 +8,12 @@ export class GetWalletsHandler {
 
   getWallets(query: GetWalletsQuery) {
     const gqlQuery = `
-      query test {
-  wallets(filters: { includeDeleted: true }) {
+      query test($includeDeleted: Boolean!) {
+  wallets(filters: { includeDeleted: $includeDeleted }) {
     data {
-      balance
       id
+      balance
+      currencyCode
     }
     success
   }

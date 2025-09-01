@@ -5,12 +5,25 @@ import { provideRouter, withEnabledBlockingInitialNavigation, withInMemoryScroll
 import Aura from '@primeuix/themes/aura';
 import { providePrimeNG } from 'primeng/config';
 import { appRoutes } from './app.routes';
+import { provideApollo } from 'apollo-angular';
+import { ApolloClient, InMemoryCache, HttpLink } from '@apollo/client/core';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(appRoutes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }), withEnabledBlockingInitialNavigation()),
     provideHttpClient(withFetch()),
     provideAnimationsAsync(),
-    providePrimeNG({ theme: { preset: Aura, options: { darkModeSelector: '.app-dark' } } })
+    providePrimeNG({ theme: { preset: Aura, options: { darkModeSelector: '.app-dark' } } }),
+    provideApollo(() => {
+      return new ApolloClient({
+        link: new HttpLink({
+          uri: 'https://localhost:7102/graphql/',
+          headers: {
+            'X-Brand-Code': 'brandA',   // ✅ custom header
+          },
+        }),
+        cache: new InMemoryCache(),
+      });
+    }),
   ]
 };

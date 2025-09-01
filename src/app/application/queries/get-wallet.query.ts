@@ -3,6 +3,7 @@ export interface GetWalletsQuery {
   id?: number;
   userId?: number;
   accountId?: number;
+  type?: number;
   balanceFrom?: number;
   balanceTo?: number;
   currencyCode?: string;
