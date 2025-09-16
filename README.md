@@ -84,27 +84,196 @@ An Angular 20+ application implementing CQRS (Command Query Responsibility Segre
 
 ## Architecture Overview
 
-### CQRS Implementation
-- **Commands**: Mutations for data modification
-- **Queries**: Read operations for data retrieval
-- **Handlers**: Process commands and queries
-- **Mediator**: Central service for CQRS operations
+This project follows **Clean Architecture** principles with **CQRS pattern**, creating clear separation of concerns and maintainable code structure.
 
-### Directory Structure
+### CQRS Implementation
+- **Commands**: Mutations for data modification (Create, Update, Delete operations)
+- **Queries**: Read operations for data retrieval (Get, List operations)
+- **Handlers**: Process commands and queries, contain business logic
+- **Mediator**: Central service coordinating CQRS operations via GraphQL
+
+### Front-End Developer Guide: Project Structure
+
+#### 🗂️ Complete Directory Structure
 ```
-src/app/
-├── application/          # Application layer (CQRS)
-│   ├── commands/        # Command objects
-│   ├── queries/         # Query objects
-│   ├── handlers/        # Command/Query handlers
-│   └── services/        # Application services
-├── domain/              # Domain layer
-│   ├── entities/        # Domain entities
-│   └── interfaces/      # Domain contracts
-└── presentation/        # Presentation layer
-    ├── layout/          # Layout components
-    └── pages/           # Page components
+src/
+├── app/
+│   ├── application/              # 🧠 Business Logic Layer (CQRS)
+│   │   ├── commands/            # ✍️  Write operations (Create/Update/Delete)
+│   │   │   ├── delete-wallet.command.ts
+│   │   │   ├── update-wallet.command.ts
+│   │   │   └── upsert-wallet.command.ts
+│   │   ├── queries/             # 📖 Read operations (Get/List)
+│   │   │   └── get-wallet.query.ts
+│   │   ├── handlers/            # ⚙️  Business logic processors
+│   │   │   ├── delete-wallet.handler.ts
+│   │   │   ├── get-wallets.handler.ts
+│   │   │   ├── update-wallet.handler.ts
+│   │   │   └── upsert-wallet.handler.ts
+│   │   └── services/            # 🔄 Application services
+│   │       └── mediator.service.ts  # CQRS mediator with GraphQL
+│   │
+│   ├── domain/                   # 🏗️  Core Business Domain
+│   │   ├── entities/            # 📦 Domain models (business objects)
+│   │   │   └── Wallet.ts
+│   │   └── interfaces/          # 📋 Contracts and abstractions
+│   │       └── IWallet.ts
+│   │
+│   └── presentation/             # 🎨 UI Layer (Angular Components)
+│       ├── layout/              # 🖼️  App shell and navigation
+│       │   ├── component/       # Layout building blocks
+│       │   │   ├── app.layout.ts        # Main layout wrapper
+│       │   │   ├── app.topbar.ts        # Header/navigation bar
+│       │   │   ├── app.sidebar.ts       # Side navigation menu
+│       │   │   ├── app.menu.ts          # Menu logic
+│       │   │   ├── app.menuitem.ts      # Individual menu items
+│       │   │   ├── app.footer.ts        # Footer component
+│       │   │   ├── app.configurator.ts  # Theme configurator
+│       │   │   └── app.floatingconfigurator.ts
+│       │   └── service/         # Layout-specific services
+│       │       └── layout.service.ts
+│       │
+│       └── pages/               # 📄 Feature pages and components
+│           ├── auth/            # 🔐 Authentication pages
+│           │   ├── access.ts
+│           │   ├── error.ts
+│           │   ├── login.ts
+│           │   └── auth.routes.ts
+│           │
+│           ├── dashboard/       # 📊 Dashboard and widgets
+│           │   ├── dashboard.ts
+│           │   └── components/  # Dashboard widgets
+│           │       ├── statswidget.ts
+│           │       ├── revenuestreamwidget.ts
+│           │       ├── recentsaleswidget.ts
+│           │       ├── notificationswidget.ts
+│           │       └── bestsellingwidget.ts
+│           │
+│           ├── crud/            # 🛠️  CRUD operations demo
+│           │   ├── crud.ts      # Main CRUD component
+│           │   └── crud.html    # Template file
+│           │
+│           ├── uikit/           # 🎛️  UI component demonstrations
+│           │   ├── buttondemo.ts
+│           │   ├── formlayoutdemo.ts
+│           │   ├── inputdemo.ts
+│           │   ├── tabledemo.ts
+│           │   ├── chartdemo.ts
+│           │   ├── panelsdemo.ts
+│           │   ├── overlaydemo.ts
+│           │   ├── menudemo.ts
+│           │   ├── messagesdemo.ts
+│           │   ├── miscdemo.ts
+│           │   ├── filedemo.ts
+│           │   ├── listdemo.ts
+│           │   ├── treedemo.ts
+│           │   ├── mediademo.ts
+│           │   ├── timelinedemo.ts
+│           │   └── uikit.routes.ts
+│           │
+│           ├── service/         # 📡 Shared presentation services
+│           │   ├── customer.service.ts
+│           │   ├── product.service.ts
+│           │   ├── photo.service.ts
+│           │   ├── country.service.ts
+│           │   ├── node.service.ts
+│           │   └── icon.service.ts
+│           │
+│           ├── pages.routes.ts  # Feature routing
+│           ├── notfound/        # 404 error page
+│           └── empty/           # Placeholder page
+│
+├── assets/                      # 🎭 Static assets and styling
+│   ├── styles.scss             # Global styles entry point
+│   ├── tailwind.css            # TailwindCSS utilities
+│   ├── code.scss               # Code highlighting styles
+│   ├── fyb.scss                # Custom theme styles
+│   ├── layout/                 # Layout-specific styles
+│   │   ├── layout.scss         # Main layout styles
+│   │   ├── _core.scss          # Core layout foundations
+│   │   ├── _menu.scss          # Navigation menu styles
+│   │   ├── _topbar.scss        # Header/topbar styles
+│   │   ├── _footer.scss        # Footer styles
+│   │   ├── _main.scss          # Main content area
+│   │   ├── _mixins.scss        # SCSS mixins and utilities
+│   │   ├── _typography.scss    # Typography definitions
+│   │   ├── _utils.scss         # Utility classes
+│   │   ├── _responsive.scss    # Responsive breakpoints
+│   │   ├── _preloading.scss    # Loading states
+│   │   └── variables/          # Theme variables
+│   │       ├── _common.scss    # Shared variables
+│   │       ├── _light.scss     # Light theme variables
+│   │       └── _dark.scss      # Dark theme variables
+│   └── flags/                  # Country flag assets
+│       ├── flags.scss
+│       └── flags_responsive.png
+│
+├── main.ts                     # 🚀 Application bootstrap
+├── index.html                  # 📄 Root HTML template
+└── ...configuration files
 ```
+
+#### 🎯 Key Concepts for Front-End Developers
+
+**1. CQRS Pattern in Practice:**
+```typescript
+// ✅ Query Example - Reading data
+export class GetWalletsHandler {
+  getWallets(query: GetWalletsQuery): Observable<Wallet[]> {
+    return this.mediator.sendQuery(graphqlQuery, variables);
+  }
+}
+
+// ✅ Command Example - Writing data
+export class UpdateWalletHandler {
+  updateWallet(command: UpdateWalletCommand): Observable<Wallet> {
+    return this.mediator.sendCommand(graphqlMutation, variables);
+  }
+}
+```
+
+**2. Component Structure:**
+```typescript
+// ✅ Modern Angular 20+ Component
+@Component({
+  selector: 'app-wallet-list',
+  template: `
+    @if (wallets().length > 0) {
+      @for (wallet of wallets(); track wallet.id) {
+        <div class="wallet-card">{{ wallet.name }}</div>
+      }
+    } @else {
+      <p>No wallets found</p>
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class WalletListComponent {
+  wallets = signal<Wallet[]>([]);
+
+  constructor(private handler: GetWalletsHandler) {}
+}
+```
+
+**3. Data Flow Architecture:**
+```
+UI Component → Handler → Mediator → GraphQL → Backend
+     ↓              ↓         ↓          ↓
+  User Action → Command → Apollo Client → API
+```
+
+**4. Styling Architecture:**
+- **Global Styles**: `src/assets/styles.scss` (entry point)
+- **Component Styles**: Scoped SCSS files alongside components
+- **Layout Styles**: `src/assets/layout/` (shell styling)
+- **Utilities**: TailwindCSS for rapid prototyping
+- **Theming**: PrimeNG Aura theme with dark/light mode support
+
+**5. Routing Strategy:**
+- **Lazy Loading**: Feature modules loaded on demand
+- **Nested Routes**: Layout wrapper with child routes
+- **Route Guards**: Authentication and authorization
+- **Route Configuration**: Centralized in `*.routes.ts` files
 
 ### Technology Stack
 - **Frontend**: Angular 20, PrimeNG, TailwindCSS
