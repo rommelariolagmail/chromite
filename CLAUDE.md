@@ -5,12 +5,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Development Commands
 
 **Primary Commands:**
-- `npm start` or `ng serve --host=127.0.0.1` - Start development server on port 52279
-- `npm run build` or `ng build` - Build the application
-- `npm test` or `ng test` - Run unit tests with Karma/Jasmine
-- `npm run lint` - Run ESLint on TypeScript files
-- `npm run format` - Format code with Prettier
-- `npm run watch` - Build and watch for changes in development mode
+- `pnpm start` or `ng serve --host=127.0.0.1` - Start development server on port 52279
+- `pnpm run build` or `ng build` - Build the application
+- `pnpm test` or `ng test` - Run unit tests with Karma/Jasmine
+- `pnpm run lint` - Run ESLint on TypeScript files
+- `pnpm run format` - Format code with Prettier
+- `pnpm run watch` - Build and watch for changes in development mode
 
 **Package Manager:**
 - This project uses `pnpm` as the package manager (note pnpm-lock.yaml file)

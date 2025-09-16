@@ -28,8 +28,8 @@ An Angular 20+ application implementing CQRS (Command Query Responsibility Segre
 
 3. **Development Tasks:**
    - Use `Ctrl+Shift+P` → "Tasks: Run Task" to access:
-     - `npm: start` - Start development server
-     - `npm: test` - Run unit tests
+     - `pnpm: start` - Start development server
+     - `pnpm: test` - Run unit tests
 
 ### Visual Studio (Windows)
 
@@ -63,8 +63,6 @@ An Angular 20+ application implementing CQRS (Command Query Responsibility Segre
 3. **Start development server:**
    ```bash
    pnpm start
-   # or
-   npm start
    ```
 
 4. **Access the application:**
