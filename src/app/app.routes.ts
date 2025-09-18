@@ -2,8 +2,8 @@ import { Routes } from '@angular/router';
 import { AppLayout } from './presentation/layout/component/app.layout';
 import { Dashboard } from './presentation/pages/dashboard/dashboard';
 import { Notfound } from './presentation/pages/notfound/notfound';
-import { AuthGuard } from './presentation/layout/service/auth.guard';
-import { LoginGuard } from './presentation/layout/service/login.guard';
+import { AuthGuard } from './presentation/layout/service/route-guards/auth.guard';
+import { LoginGuard } from './presentation/layout/service/route-guards/login.guard';
 
 export const appRoutes: Routes = [
   {
