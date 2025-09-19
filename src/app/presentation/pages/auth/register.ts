@@ -7,6 +7,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { RippleModule } from 'primeng/ripple';
 import { Router } from '@angular/router';
+import { CONTENT_LIST } from '../../../domain/constants/content-list.constants';
 
 @Component({
   selector: 'app-register',
@@ -25,6 +26,8 @@ import { Router } from '@angular/router';
 export class Register {
   private fb: FormBuilder = inject(FormBuilder);
   private router: Router = inject(Router);
+
+  content = CONTENT_LIST
 
   registerForm = this.fb.group({
     email: ['', Validators.required],

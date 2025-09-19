@@ -10,6 +10,7 @@ import { AppFloatingConfigurator } from '../../layout/component/app.floatingconf
 import { FormBuilder } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { CONTENT_LIST } from '../../../domain/constants/content-list.constants';
 
 @Component({
   selector: 'app-login',
@@ -28,6 +29,8 @@ import { Router } from '@angular/router';
 export class Login {
   private fb: FormBuilder = inject(FormBuilder);
   private router: Router = inject(Router);
+
+  content = CONTENT_LIST;
 
   loginForm = this.fb.group({
     email: ['', Validators.required],

@@ -22,26 +22,26 @@
                 fill="var(--primary-color)" />
             </g>
           </svg>
-          <div class="text-surface-900 dark:text-surface-0 text-3xl font-medium mb-4">Welcome to FYB!</div>
-          <span class="text-muted-color font-medium">Register and become an affiliate!</span>
+          <div class="text-surface-900 dark:text-surface-0 text-3xl font-medium mb-4">{{content['welcomeLabel'].title}}</div>
+          <span class="text-muted-color font-medium">{{content['affiliateRegistrationLabel'].title}}</span>
         </div>
 
         <div [formGroup]="registerForm">
-          <label for="email" class="block text-surface-900 dark:text-surface-0 text-xl font-medium">Email</label>
-          <input pInputText id="email" type="text" placeholder="Email address" class="w-full md:w-120 mb-4"
+          <label for="email" class="block text-surface-900 dark:text-surface-0 text-xl font-medium">{{content['emailLabel'].title}}</label>
+          <input pInputText id="email" type="text" [placeholder]="content['emailPlaceholder'].title" class="w-full md:w-120 mb-4"
             formControlName="email" />
-          <label for="username" class="block text-surface-900 dark:text-surface-0 text-xl font-medium">Username</label>
-          <input pInputText id="username" type="text" placeholder="Username" class="w-full md:w-120 mb-4"
+          <label for="username" class="block text-surface-900 dark:text-surface-0 text-xl font-medium">{{content['userNameLabel'].title}}</label>
+          <input pInputText id="username" type="text" [placeholder]="content['userNamePlaceholder'].title" class="w-full md:w-120 mb-4"
             formControlName="username" />
-          <label for="password" class="block text-surface-900 dark:text-surface-0 font-medium text-xl">Password</label>
-          <p-password id="password" formControlName="password" placeholder="Password" [toggleMask]="true" class="mb-4"
+          <label for="password" class="block text-surface-900 dark:text-surface-0 font-medium text-xl">{{content['passwordLabel'].title}}</label>
+          <p-password id="password" formControlName="password" [placeholder]="content['passwordPlaceholder'].title" [toggleMask]="true" class="mb-4"
             [fluid]="true" [feedback]="false"></p-password>
-          <label for="confirmPassword" class="block text-surface-900 dark:text-surface-0 font-medium text-xl">Confirm Password</label>
-          <p-password id="confirmPassword" formControlName="confirmPassword" placeholder="Confirm Password" [toggleMask]="true" class="mb-4"
+          <label for="confirmPassword" class="block text-surface-900 dark:text-surface-0 font-medium text-xl">{{content['confirmPasswordLabel'].title}}</label>
+          <p-password id="confirmPassword" formControlName="confirmPassword" [placeholder]="content['confirmPasswordPlaceholder'].title" [toggleMask]="true" class="mb-4"
             [fluid]="true" [feedback]="false"></p-password>
 
           <button pButton class="w-full" [disabled]="registerForm.invalid" (click)="register()">
-            <span pButtonLabel>Register</span>
+            <span pButtonLabel>{{content['registerLabel'].title}}</span>
           </button>
 
         </div>
