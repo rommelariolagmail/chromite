@@ -16,11 +16,11 @@ export const CONTENT_LIST: Record<string, contentItem> = {
     title: 'Sign In',
     content: ''
   },
-  emailLabel: {
-    title: 'Email',
+  emailOrUserNameLabel: {
+    title: 'Email or Username',
     content: ''
   },
-  emailPlaceholder: {
+  emailLabel: {
     title: 'Email Address',
     content: ''
   },
@@ -51,7 +51,35 @@ export const CONTENT_LIST: Record<string, contentItem> = {
 
   //register labels
   affiliateRegistrationLabel: {
-    title: 'Register and become an affiliate!',
+    title: 'Affiliate Registration',
+    content: ''
+  },
+  companyNameLabel: {
+    title: 'Company Name',
+    content: ''
+  },
+  addressLabel: {
+    title: 'Address',
+    content: ''
+  },
+  cityLabel: {
+    title: 'City',
+    content: ''
+  },
+  countryLabel: {
+    title: 'Country',
+    content: ''
+  },
+  stateLabel: {
+    title: 'State',
+    content: ''
+  },
+  zipcodeLabel: {
+    title: 'Zip Code',
+    content: ''
+  },
+  phoneLabel: {
+    title: 'Phone',
     content: ''
   },
   firstNameLabel: {
@@ -78,12 +106,26 @@ export const CONTENT_LIST: Record<string, contentItem> = {
     title: 'Confirm Password',
     content: ''
   },
-  registerLabel: {
+  registerButtonLabel: {
     title: 'Register',
     content: ''
   },
   signUpLabel: {
     title: 'Not yet an affiliate?',
     content: 'Sign up now',
+  },
+  referralIdLabel: {
+    title: 'Referral ID',
+    content: ''
+  },
+  termsAndConditionLabel: {
+    title: 'I agree to ',
+    content: 'Terms and Conditions'
+  },
+
+  //error messages
+  requiredErrorMessage: {
+    title: 'Field is required',
+    content: ''
   }
 };

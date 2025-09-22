@@ -4,6 +4,9 @@ import { RouterModule } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 import { AppMenuitem } from './app.menuitem';
 
+/**
+ * 1. i need to understand and take control of this component.
+ */
 @Component({
   selector: 'app-menu',
   standalone: true,
@@ -23,6 +26,25 @@ export class AppMenu {
       {
         label: 'Home',
         items: [{ label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/'] }]
+      },
+      {
+        label: 'Users',
+        items: [
+          {
+            label: 'Maintainers',
+            icon: 'pi pi-fw pi-user',
+            routerLink: ['/users/']
+          }, {
+            label: 'Players',
+            icon: 'pi pi-fw pi-user',
+            routerLink: ['/users/players']
+          },
+          {
+            label: 'Affiliates',
+            icon: 'pi pi-fw pi-user',
+            routerLink: ['/users/affiliates']
+          },
+        ],
       },
       {
         label: 'UI Components',

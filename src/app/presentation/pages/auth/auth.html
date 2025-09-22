@@ -1,71 +1,73 @@
-<app-floating-configurator />
-<div
-  class="bg-surface-50 dark:bg-surface-950 flex items-center justify-center min-h-screen min-w-screen overflow-hidden">
-  <p-card class="w-[375px]">
-    @if(activeForm==='login'){
-    <div [formGroup]="loginForm" class="m-4">
-      <p class="text-center">{{content['loginLabel'].title}}</p>
-      <label for="email"
-        class="block text-surface-900 dark:text-surface-0 text-xl font-medium">{{content['emailLabel'].title}}</label>
-      <input pInputText id="email" type="text" [placeholder]="content['emailPlaceholder'].title"
-        class="w-full mb-4" formControlName="email" />
-
-      <label for="password"
-        class="block text-surface-900 dark:text-surface-0 font-medium text-xl">{{content['passwordLabel'].title}}</label>
-      <p-password id="password" formControlName="password" [placeholder]="content['passwordPlaceholder'].title"
-        [toggleMask]="true" class="mb-4" [fluid]="true" [feedback]="false"></p-password>
-
-      <div class="flex items-center justify-between mt-2 mb-4">
-        <div class="flex items-center">
-          <p-checkbox formControlName="rememberMe" id="rememberMe" binary class="mr-2"></p-checkbox>
-          <label for="rememberMe">{{content['rememberMeLabel'].title}}</label>
-        </div>
-        <span
-          class="font-medium no-underline ml-2 text-right cursor-pointer text-primary">{{content['forgotPasswordLabel'].title}}</span>
-      </div>
-      <button pButton class="w-full mb-4" [disabled]="loginForm.invalid" (click)="login()">
-        <span pButtonLabel>{{content['signInLabel'].title}}</span>
-      </button>
-      <p (click)="showForm('register')">{{content['signUpLabel'].title}} <span class="text-primary cursor-pointer">{{content['signUpLabel'].content}}</span></p>
+<!-- <app-floating-configurator /> -->
+<div>
+  <div class="p-4 flex justify-end">
+    <section class="flex gap-4">
+      <p-button label="Login" [raised]="true" severity="success" (click)="showDialog('login')" />
+      <p-button [label]="content['affiliateRegistrationLabel'].title" [raised]="true" severity="success"
+        (click)="showDialog('register')" />
+    </section>
+  </div>
+  <div>Put Content Here</div>
+</div>
+<p-dialog [header]="activeForm === 'login' ? content['loginLabel'].title : content['affiliateRegistrationLabel'].title"
+  [modal]="true" [(visible)]="visible" [draggable]="false" [breakpoints]="{ '377px': '90vw' }"
+  [style]="{ width: '350px' }">
+  @if(activeForm === 'login') {
+  <div [formGroup]="loginForm" class="flex flex-col gap-4 mt-2">
+    @for(control of loginFormControlNameList; track control){
+    <div>
+      <p-floatlabel variant="on">
+        <input pInputText [id]="control" type="text" class="w-full" [formControlName]="control" />
+        <label [for]="control">{{content[control+'Label'].title}}</label>
+      </p-floatlabel>
+      @if(loginForm.get(control)?.touched && loginForm.get(control)?.invalid){
+      <span class="text-sm ml-2 mt-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+      }
     </div>
-    } @else {
-    <div [formGroup]="registerForm" class="flex flex-col gap-4 m-4">
-      <p class="text-center">{{content['registerLabel'].title}}</p>
-      <div class="flex gap-4">
-        <p-floatlabel variant="on" class="w-full">
-          <input pInputText id="firstName" type="text" autocomplete="off" formControlName="firstName" class="w-full" />
-          <label for="firstName">{{content['firstNameLabel'].title}}</label>
-        </p-floatlabel>
-
-        <p-floatlabel variant="on" class="w-full">
-          <input pInputText id="lastName" type="text" autocomplete="off" formControlName="lastName" class="w-full" />
-          <label for="lastName">{{content['lastNameLabel'].title}}</label>
-        </p-floatlabel>
+    }
+    <div class="flex items-center justify-between">
+      <div class="flex items-center">
+        <p-checkbox formControlName="rememberMe" id="rememberMe" binary class="mr-2"></p-checkbox>
+        <label for="rememberMe">{{content['rememberMeLabel'].title}}</label>
       </div>
-
+      <span
+        class="font-medium no-underline ml-2 text-right cursor-pointer text-primary">{{content['forgotPasswordLabel'].title}}</span>
+    </div>
+    <button pButton class="w-full" [disabled]="loginForm.invalid" (click)="login()">
+      <span pButtonLabel>{{content['signInLabel'].title}}</span>
+    </button>
+    <p (click)="showDialog('register')">{{content['signUpLabel'].title}} <span
+        class="text-primary cursor-pointer">{{content['signUpLabel'].content}}</span></p>
+  </div>
+  } @else {
+  <div [formGroup]="registerForm" class="flex flex-col gap-4 mt-2">
+    @for (control of registerFormControlNameList; track control) {
+    <div>
       <p-floatlabel variant="on">
-        <input pInputText id="email" type="text" class="w-full" formControlName="email" />
-        <label for="email">{{content['emailLabel'].title}}</label>
+        <input pInputText [id]="control" type="text" class="w-full" [formControlName]="control" />
+        <label [for]="control">{{content[control+'Label'].title}}
+          @if(registerForm.get(control)?.hasValidator(Validators.required)){
+          <span class="text-[red]">*</span>
+          }
+        </label>
       </p-floatlabel>
-
-      <p-floatlabel variant="on">
-        <p-password id="password" formControlName="password" [toggleMask]="true" class="w-full" [fluid]="true"
-          [feedback]="false"></p-password>
-        <label for="password">{{content['passwordPlaceholder'].title}}</label>
-      </p-floatlabel>
-
-      <p-floatlabel variant="on">
-        <p-password id="confirmPassword" formControlName="confirmPassword" [toggleMask]="true" class="w-full"
-          [fluid]="true" [feedback]="false"></p-password>
-        <label for="confirmPassword">{{content['confirmPasswordPlaceholder'].title}}</label>
-      </p-floatlabel>
-
-      <button pButton class="w-full" [disabled]="registerForm.invalid" (click)="register()">
-        <span pButtonLabel>{{content['registerLabel'].title}}</span>
-      </button>
-      <p (click)="showForm('login')">{{content['alreadyHaveAnAccountLabel'].title}} <span class="text-primary cursor-pointer">{{content['alreadyHaveAnAccountLabel'].content}}</span></p>
+      @if(registerForm.get(control)?.touched && registerForm.get(control)?.invalid){
+      <span class="text-sm ml-2 mt-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+      }
     </div>
     }
 
-  </p-card>
-</div>
+    <div class="flex gap-2">
+      <p-checkbox formControlName="termsAndCondition" [binary]="true" inpuytId="checkbox" />
+      <label for="checkbox">{{content['termsAndConditionLabel'].title}} <a href="#"
+          class="text-primary">{{content['termsAndConditionLabel'].content}}</a></label>
+    </div>
+
+    <button pButton class="w-full" [disabled]="registerForm.invalid" (click)="register()">
+      <span pButtonLabel>{{content['registerButtonLabel'].title}}</span>
+    </button>
+    <p (click)="showDialog('login')">{{content['alreadyHaveAnAccountLabel'].title}} <span
+        class="text-primary cursor-pointer">{{content['alreadyHaveAnAccountLabel'].content}}</span></p>
+  </div>
+  }
+</p-dialog>
