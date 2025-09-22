@@ -40,10 +40,26 @@ export const CONTENT_LIST: Record<string, contentItem> = {
     title: 'Forgot Password?',
     content: ''
   },
+  loginLabel: {
+    title: 'Login',
+    content: ''
+  },
+  alreadyHaveAnAccountLabel: {
+    title: 'Already have an account?',
+    content: 'Login',
+  },
 
   //register labels
   affiliateRegistrationLabel: {
     title: 'Register and become an affiliate!',
+    content: ''
+  },
+  firstNameLabel: {
+    title: 'First Name',
+    content: ''
+  },
+  lastNameLabel: {
+    title: 'Last Name',
     content: ''
   },
   userNameLabel: {
@@ -66,4 +82,8 @@ export const CONTENT_LIST: Record<string, contentItem> = {
     title: 'Register',
     content: ''
   },
+  signUpLabel: {
+    title: 'Not yet an affiliate?',
+    content: 'Sign up now',
+  }
 };
