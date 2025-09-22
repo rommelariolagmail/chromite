@@ -49,7 +49,6 @@ export class Auth {
     email: ['', Validators.required],
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
-    username: ['', Validators.required],
     password: ['', Validators.required],
     confirmPassword: ['', Validators.required],
   })
@@ -65,7 +64,8 @@ export class Auth {
   register() {
     //after register, do all the logic needed, email sending considered?
     //need email activation before being able to login?
-    this.router.navigate(['/auth/login']);
+    this.activeForm = 'login';
+    this.router.navigate(['/auth']);
   }
 
   showForm(form: 'login' | 'register') {

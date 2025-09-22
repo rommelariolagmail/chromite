@@ -56,7 +56,7 @@ export class AppMenu {
               {
                 label: 'Login',
                 icon: 'pi pi-fw pi-sign-in',
-                routerLink: ['/auth/login']
+                routerLink: ['/auth']
               },
               {
                 label: 'Error',
