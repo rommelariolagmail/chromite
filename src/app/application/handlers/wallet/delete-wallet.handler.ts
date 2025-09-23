@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { MediatorService } from '../services/mediator.service';
-import { DeleteWalletCommand } from '../commands/delete-wallet.command';
+import { MediatorService } from '../../services/mediator.service';
+import { DeleteWalletCommand } from '../../commands/delete-wallet.command';
 
 @Injectable()
 export class DeleteWalletHandler {

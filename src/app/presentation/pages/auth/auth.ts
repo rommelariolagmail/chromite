@@ -14,6 +14,10 @@ import { CardModule } from 'primeng/card';
 import { TabsModule } from 'primeng/tabs';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { Dialog } from 'primeng/dialog';
+import { LoginQuery } from '../../../application/queries/login.query';
+import { LoginUserHandler } from '../../../application/handlers/user/login-user.handler';
+import { RegisterQuery } from '../../../application/queries/register.query';
+import { RegisterUserHandler } from '../../../application/handlers/user/register-user.handler';
 
 @Component({
   selector: 'app-login-register',
@@ -30,11 +34,15 @@ import { Dialog } from 'primeng/dialog';
     TabsModule,
     FloatLabelModule,
     Dialog],
+  providers: [LoginUserHandler, RegisterUserHandler],
   templateUrl: 'auth.html'
 })
 export class Auth implements OnInit {
   private fb: FormBuilder = inject(FormBuilder);
   private router: Router = inject(Router);
+  private loginUserHandler = inject(LoginUserHandler);
+  private registerUserHandler = inject(RegisterUserHandler);
+
   Validators = Validators;
   content = CONTENT_LIST;
   activeForm: 'login' | 'register' = 'login';
@@ -72,18 +80,50 @@ export class Auth implements OnInit {
   }
 
   login() {
+    const query: LoginQuery = {
+      email: this.loginForm.value.emailOrUserName || '',
+      password: this.loginForm.value.password || '',
+      rememberMe: this.loginForm.value.rememberMe || false
+    }
+
     // 1. make a graphQL request to the backend
-    // 2. process the response
-    localStorage.setItem('token', '1q2w3e4r5t6y7u8i9o0p'); //this is for testing only.
-    //need to understand if i should use localStorage or sessionStorage 
-    this.router.navigate(['/']);
+    this.loginUserHandler.loginUser(query).subscribe((result: any) => {
+      // 2. process the response
+      console.log(result);
+      localStorage.setItem('token', '1q2w3e4r5t6y7u8i9o0p'); //this is for testing only.
+      this.router.navigate(['/']);
+    });
   }
 
   register() {
-    //after register, do all the logic needed, email sending considered?
-    //need email activation before being able to login?
-    this.activeForm = 'login';
-    this.router.navigate(['/auth']);
+    const formValue = this.registerForm.value;
+    const query: RegisterQuery = {
+      companyName: formValue.companyName || undefined,
+      firstName: formValue.firstName || '',
+      lastName: formValue.lastName || '',
+      address: formValue.address || undefined,
+      city: formValue.city || undefined,
+      country: formValue.country || '',
+      state: formValue.state || undefined,
+      zipcode: formValue.zipcode || undefined,
+      phone: formValue.phone || '',
+      email: formValue.email || '',
+      userName: formValue.userName || '',
+      password: formValue.password || '',
+      confirmPassword: formValue.confirmPassword || '',
+      referralId: formValue.referralId || undefined,
+      termsAndCondition: formValue.termsAndCondition || false
+    }
+
+    // 1. make a graphQL request to the backend
+    this.registerUserHandler.registerUser(query).subscribe((result: any) => {
+      // 2. process the response
+      console.log(result);
+      // auto login, redirect to dashboard
+      // no email activation in the current existing app
+      localStorage.setItem('token', '1q2w3e4r5t6y7u8i9o0p'); //this is for testing only.
+      this.router.navigate(['/']);
+    });
   }
 
   showDialog(form: 'login' | 'register') {

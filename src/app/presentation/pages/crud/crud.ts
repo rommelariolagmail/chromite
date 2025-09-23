@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { GetWalletsHandler } from '../../../application/handlers/get-wallets.handler';
+import { GetWalletsHandler } from '../../../application/handlers/wallet/get-wallets.handler';
 import { GetWalletsQuery } from '../../../application/queries/get-wallet.query';
 
 @Component({

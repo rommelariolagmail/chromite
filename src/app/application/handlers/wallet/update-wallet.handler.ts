@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { MediatorService } from '../services/mediator.service';
-import { UpdateWalletCommand } from '../commands/update-wallet.command';
+import { MediatorService } from '../../services/mediator.service';
+import { UpdateWalletCommand } from '../../commands/update-wallet.command';
 
 @Injectable()
 export class UpdateWalletHandler {
