@@ -10,8 +10,7 @@
   <div>Put Content Here</div>
 </div>
 <p-dialog [header]="activeForm === 'login' ? content['loginLabel'].title : content['affiliateRegistrationLabel'].title"
-  [modal]="true" [(visible)]="visible" [draggable]="false" [breakpoints]="{ '377px': '90vw' }"
-  [style]="{ width: '350px' }">
+  [modal]="true" [(visible)]="visible" [draggable]="false" [style]="{ width: '450px', margin: '1rem' }">
   @if(activeForm === 'login') {
   <div [formGroup]="loginForm" class="flex flex-col gap-4 mt-2">
     @for(control of loginFormControlNameList; track control){
