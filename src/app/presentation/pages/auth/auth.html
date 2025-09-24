@@ -20,7 +20,7 @@
         <label [for]="control">{{content[control+'Label'].title}}</label>
       </p-floatlabel>
       @if(loginForm.get(control)?.touched && loginForm.get(control)?.invalid){
-      <span class="text-sm ml-2 mt-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+      <p-message severity="error" variant="simple" size="small">{{content['requiredErrorMessage'].title}}</p-message>
       }
     </div>
     }

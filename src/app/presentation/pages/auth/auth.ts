@@ -18,7 +18,7 @@ import { LoginQuery } from '../../../application/queries/login.query';
 import { LoginUserHandler } from '../../../application/handlers/user/login-user.handler';
 import { RegisterQuery } from '../../../application/queries/register.query';
 import { RegisterUserHandler } from '../../../application/handlers/user/register-user.handler';
-
+import { Message } from 'primeng/message';
 @Component({
   selector: 'app-login-register',
   standalone: true,
@@ -33,6 +33,7 @@ import { RegisterUserHandler } from '../../../application/handlers/user/register
     CardModule,
     TabsModule,
     FloatLabelModule,
+    Message,
     Dialog],
   providers: [LoginUserHandler, RegisterUserHandler],
   templateUrl: 'auth.html'
