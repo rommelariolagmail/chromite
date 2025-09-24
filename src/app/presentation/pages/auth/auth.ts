@@ -19,6 +19,8 @@ import { LoginUserHandler } from '../../../application/handlers/user/login-user.
 import { RegisterQuery } from '../../../application/queries/register.query';
 import { RegisterUserHandler } from '../../../application/handlers/user/register-user.handler';
 import { Message } from 'primeng/message';
+import { NgOptimizedImage } from "@angular/common";
+import { IMAGES_LIST } from '../../../domain/constants/img-list.constants';
 @Component({
   selector: 'app-login-register',
   standalone: true,
@@ -34,7 +36,8 @@ import { Message } from 'primeng/message';
     TabsModule,
     FloatLabelModule,
     Message,
-    Dialog],
+    Dialog, 
+    NgOptimizedImage],
   providers: [LoginUserHandler, RegisterUserHandler],
   templateUrl: 'auth.html'
 })
@@ -46,6 +49,7 @@ export class Auth implements OnInit {
 
   Validators = Validators;
   content = CONTENT_LIST;
+  IMAGES_LIST = IMAGES_LIST;
   activeForm: 'login' | 'register' = 'login';
   visible: boolean = false;
 
