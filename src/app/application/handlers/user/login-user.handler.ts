@@ -13,23 +13,20 @@ export class LoginUserHandler {
       $email: String!,
       $password: String!
     ) {
-      loginUser(input: {
-        email: $email,
-        password: $password
-      }) {
-        data {
-          id
-          email
-          firstName
-          lastName
-          phoneNumber
-          country
+        loginUser(input: {
+          email: $email,
+          password: $password
+        }) {
+          data {
+            id
+            email
+            firstName
+            lastName
+            phoneNumber
+            country
+          }
         }
-      }
-    }
-  `;
-
+      }`;
     return this.mediator.sendCommand(gqlMutation, query);
   }
-
 }

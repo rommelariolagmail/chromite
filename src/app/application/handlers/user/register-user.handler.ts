@@ -17,27 +17,24 @@ export class RegisterUserHandler {
       $phoneNumber: String!,
       $country: String!
     ) {
-      registerUser(input: {
-        email: $email,
-        password: $password,
-        firstName: $firstName,
-        lastName: $lastName,
-        phoneNumber: $phoneNumber,
-        country: $country
-      }) {
-        data {
-          id
-          email
-          firstName
-          lastName
-          phoneNumber
-          country
+        registerUser(input: {
+          email: $email,
+          password: $password,
+          firstName: $firstName,
+          lastName: $lastName,
+          phoneNumber: $phoneNumber,
+          country: $country
+        }) {
+          data {
+            id
+            email
+            firstName
+            lastName
+            phoneNumber
+            country
+          }
         }
-      }
-    }
-  `;
-
+      }`;
     return this.mediator.sendCommand(gqlMutation, query);
   }
-
 }
