@@ -11,11 +11,13 @@ export class LoginUserHandler {
     const gqlMutation = `
     mutation LoginUser(
       $email: String!,
-      $password: String!
+      $password: String!,
+      $rememberMe: Boolean!
     ) {
         loginUser(input: {
           email: $email,
-          password: $password
+          password: $password,
+          rememberMe: $rememberMe
         }) {
           data {
             id
