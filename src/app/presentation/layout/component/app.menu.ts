@@ -28,21 +28,22 @@ export class AppMenu {
         items: [{ label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/'] }]
       },
       {
-        label: 'Users',
+        label: 'User Management',
         items: [
           {
-            label: 'Maintainers',
+            label: 'User Maintenance',
             icon: 'pi pi-fw pi-user',
             routerLink: ['/users/']
-          }, {
-            label: 'Players',
-            icon: 'pi pi-fw pi-user',
-            routerLink: ['/users/players']
           },
           {
-            label: 'Affiliates',
-            icon: 'pi pi-fw pi-user',
-            routerLink: ['/users/affiliates']
+            label: 'Group Maintenance',
+            icon: 'pi pi-fw pi-users',
+            routerLink: ['/groups/']
+          },
+          {
+            label: 'Role Maintenance',
+            icon: 'pi pi-fw pi-table',
+            routerLink: ['/roles/']
           },
         ],
       },

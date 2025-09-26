@@ -4,6 +4,7 @@ import { Dashboard } from './presentation/pages/dashboard/dashboard';
 import { Notfound } from './presentation/pages/notfound/notfound';
 import { AuthGuard } from './presentation/pages/service/route-guards/auth.guard';
 import { LoginGuard } from './presentation/pages/service/route-guards/login.guard';
+import { UsersComponent } from './presentation/pages/users/users';
 
 export const appRoutes: Routes = [
   {
@@ -13,7 +14,8 @@ export const appRoutes: Routes = [
     children: [
       { path: '', component: Dashboard },
       { path: 'uikit', loadChildren: () => import('./presentation/pages/uikit/uikit.routes') },
-      { path: 'pages', loadChildren: () => import('./presentation/pages/pages.routes') }
+      { path: 'pages', loadChildren: () => import('./presentation/pages/pages.routes') },
+      { path: 'users', component: UsersComponent }
     ]
   },
   { path: 'notfound', component: Notfound },
