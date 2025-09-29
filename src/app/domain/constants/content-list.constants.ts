@@ -127,5 +127,29 @@ export const CONTENT_LIST: Record<string, contentItem> = {
   requiredErrorMessage: {
     title: 'Field is required',
     content: ''
+  },
+
+  //sidemenu labels
+  userMaintenanceLabel: {
+    title: 'User Maintenance',
+    content: ''
+  },
+
+  //table
+  selectLabel: {
+    title: 'Select',
+    content: ''
+  },
+  filterLabel: {
+    title: 'Filter',
+    content: ''
+  },
+  searchLabel: {
+    title: 'Search',
+    content: ''
+  },
+  noRecordsFoundLabel: {
+    title: 'No records found. Try adjusting your search or filters.',
+    content: ''
   }
 };

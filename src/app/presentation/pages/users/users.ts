@@ -7,6 +7,8 @@ import { InputTextModule } from "primeng/inputtext";
 import { MultiSelect } from "primeng/multiselect";
 import { Select } from "primeng/select";
 import { Tag } from "primeng/tag";
+import { FormsModule } from '@angular/forms';
+import { CONTENT_LIST } from "../../../domain/constants/content-list.constants";
 
 interface Users {
   id: number;
@@ -18,26 +20,33 @@ interface Users {
   roles: string;
 }
 
-interface TableColumn {
+interface UserMaintenanceTableColumn {
   field: string;
   header: string;
   sortable: boolean;
   textAlign?: 'left' | 'right' | 'center';
+  filterable: boolean;
+  filterType: 'text' | 'multi-select' | 'single-select' | 'none';
+  filterInputWidth?: string; // follow tailwindcss convention
+  filterShowMenu: boolean;
+  filterOptions?: string[]; // for select and multi-select types
 }
 
 @Component({
   selector: "app-users",
   standalone: true,
-  imports: [CommonModule, TableModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelect, Select, Tag],
+  imports: [CommonModule, TableModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelect, Select, Tag, FormsModule],
   templateUrl: './users.html',
 })
 export class UsersComponent implements OnInit {
 
   users: Users[] = [];
-  tableColumns: TableColumn[] = [];
-  roles: string[] = [];
-  groups: string[] = [];
-  status: string[] = [];
+  tableColumns: UserMaintenanceTableColumn[] = [];
+  rolesOptions: string[] = [];
+  groupsOptions: string[] = [];
+  statusOptions: string[] = [];
+  CONTENT_LIST = CONTENT_LIST;
+  rowsAmountOptions = [10, 25, 50, 100];
 
   hasEditDeleteAccess = true; //should come from user permissions in a real app
 
@@ -89,48 +98,44 @@ export class UsersComponent implements OnInit {
       // Add more user objects as needed
     ];
   }
-
+ 
   /**
-   * should i add the primeNg `showMenu` property here? to make it dynamic..
-   * for example is yung id, di naman need ata ng showmenu nyan...
-   */
-  /**
-   * the arrangement of the is dictated by the order of the array
+   * the arrangement of the columns is dictated by the order of the array
    * so if i want id to be the last column, just put it at the end of the array
    */
   initializeTableColumns() {
     this.tableColumns = [
-      { field: 'id', header: 'ID', sortable: true },
-      { field: 'status', header: 'Status', sortable: true },
-      { field: 'username', header: 'Username', sortable: true },
-      { field: 'name', header: 'Name', sortable: true },
-      { field: 'email', header: 'Email', sortable: true },
-      { field: 'groups', header: 'Groups', sortable: true },
-      { field: 'roles', header: 'Roles', sortable: true },
-      { field: 'actions', header: 'Actions', sortable: false, textAlign: 'center' },
+      { field: 'id', header: 'ID', sortable: true, filterable: true, filterType: 'text', filterInputWidth: 'w-[90px]', filterShowMenu: true },
+      { field: 'username', header: 'Username', sortable: true, filterable: true, filterType: 'text', filterInputWidth: 'w-[150px]', filterShowMenu: true },
+      { field: 'name', header: 'Name', sortable: true, filterable: true, filterType: 'text', filterInputWidth: 'w-[150px]', filterShowMenu: true },
+      { field: 'email', header: 'Email', sortable: true, filterable: true, filterType: 'text', filterInputWidth: 'w-[200px]', filterShowMenu: true },
+      { field: 'groups', header: 'Groups', sortable: true, filterable: true, filterType: 'multi-select', filterInputWidth: 'w-[200px]', filterShowMenu: false, filterOptions: this.groupsOptions },
+      { field: 'status', header: 'Status', sortable: true, filterable: true, filterType: 'single-select', filterInputWidth: 'w-[100px]', filterShowMenu: false, filterOptions: this.statusOptions },
+      { field: 'roles', header: 'Roles', sortable: true, filterable: true, filterType: 'multi-select', filterInputWidth: 'w-[200px]', filterShowMenu: false, filterOptions: this.rolesOptions },
+      { field: 'actions', header: 'Actions', sortable: false, filterable: false, filterType: 'none', textAlign: 'center', filterShowMenu: false },
     ];
   }
 
   getAllRoles() {
     this.users.forEach((user) => {
-      if (!this.roles.includes(user.roles)) {
-        this.roles.push(user.roles);
+      if (!this.rolesOptions.includes(user.roles)) {
+        this.rolesOptions.push(user.roles);
       }
     });
   }
 
   getAllGroups() {
     this.users.forEach((user) => {
-      if (!this.groups.includes(user.groups)) {
-        this.groups.push(user.groups);
+      if (!this.groupsOptions.includes(user.groups)) {
+        this.groupsOptions.push(user.groups);
       }
     });
   }
 
   getAllStatuses() {
     this.users.forEach((user) => {
-      if (!this.status.includes(user.status)) {
-        this.status.push(user.status);
+      if (!this.statusOptions.includes(user.status)) {
+        this.statusOptions.push(user.status);
       }
     });
   }
