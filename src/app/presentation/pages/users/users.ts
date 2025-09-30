@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, inject, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { TableModule } from "primeng/table";
 import { IconFieldModule } from "primeng/iconfield";
@@ -7,7 +7,14 @@ import { InputTextModule } from "primeng/inputtext";
 import { MultiSelect } from "primeng/multiselect";
 import { Select } from "primeng/select";
 import { Tag } from "primeng/tag";
-import { FormsModule } from '@angular/forms';
+import { FormsModule, Validators } from '@angular/forms';
+import { ButtonModule } from "primeng/button";
+import { DialogModule } from "primeng/dialog";
+import { ToastModule } from "primeng/toast";
+import { MessageService } from "primeng/api";
+import { ReactiveFormsModule, FormBuilder } from "@angular/forms";
+import { FloatLabelModule } from "primeng/floatlabel";
+import { CheckboxModule } from "primeng/checkbox";
 import { CONTENT_LIST } from "../../../domain/constants/content-list.constants";
 
 interface Users {
@@ -35,10 +42,29 @@ interface UserMaintenanceTableColumn {
 @Component({
   selector: "app-users",
   standalone: true,
-  imports: [CommonModule, TableModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelect, Select, Tag, FormsModule],
+  imports: [CommonModule,
+    TableModule,
+    IconFieldModule,
+    InputIconModule,
+    InputTextModule,
+    MultiSelect,
+    Select,
+    Tag,
+    FormsModule,
+    ButtonModule,
+    DialogModule,
+    ToastModule,
+    FloatLabelModule,
+    ReactiveFormsModule,
+    CheckboxModule,
+  ],
   templateUrl: './users.html',
+  providers: [MessageService],
 })
 export class UsersComponent implements OnInit {
+
+  private messageService = inject(MessageService);
+  private fb = inject(FormBuilder);
 
   users: Users[] = [];
   tableColumns: UserMaintenanceTableColumn[] = [];
@@ -49,6 +75,56 @@ export class UsersComponent implements OnInit {
   rowsAmountOptions = [10, 25, 50, 100];
 
   hasEditDeleteAccess = true; //should come from user permissions in a real app
+
+  displayEditUserDialog = false;
+  displayDeleteUserDialog = false;
+  displayAddUserDialog = false;
+
+  editUserForm = this.fb.group({
+    name: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
+    userName: ['', Validators.required],
+    phone: ['', Validators.required],
+    status: ['', Validators.required],
+    groups: ['', Validators.required],
+  })
+
+  addUserForm = this.fb.group({
+    firstName: ['', Validators.required],
+    lastName: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
+  })
+
+  permissionsHeaders = ['dashboard', 'reports', 'users', 'chat']; //should be dynamic in a real app
+
+  //this should be like the container of the all permissions of a user
+  //combination of the 'groups' and 'roles'
+  compilationOfPermissions = [ //need to make an interface for this or something
+    {
+      name: 'admin', permissions: [
+        { module: 'dashboard', view: true, access: true },
+        { module: 'reports', view: true, access: true },
+        { module: 'users', view: true, access: true },
+        { module: 'chat', view: true, access: true }
+      ]
+    },
+    {
+      name: 'affiliate', permissions: [
+        { module: 'dashboard', view: true, access: false },
+        { module: 'reports', view: true, access: true },
+        { module: 'users', view: true, access: true },
+        { module: 'chat', view: true, access: true }
+      ]
+    },
+    {
+      name: 'editor', permissions: [
+        { module: 'dashboard', view: true, access: false },
+        { module: 'reports', view: true, access: false },
+        { module: 'users', view: false, access: false },
+        { module: 'chat', view: false, access: false }
+      ]
+    }
+  ];
 
   ngOnInit() {
     this.loadUsers();
@@ -154,13 +230,23 @@ export class UsersComponent implements OnInit {
 
   editUser(userId: number) {
     console.log(`Edit user with ID: ${userId}`);
-    //need to open a dialog containing all the editable fields
-    // Implement edit logic here
+    this.displayEditUserDialog = true; 
   }
 
   deleteUser(userId: number) {
     console.log(`Delete user with ID: ${userId}`);
-    //need to open a confirmation dialog before deleting
-    // Implement delete logic here
+    this.displayDeleteUserDialog = true; 
+  }
+
+  confirmEditUser() {
+    // Implement the actual edit logic here 
+    this.displayEditUserDialog = false;
+    this.messageService.add({ severity: 'info', summary: 'User Edited', detail: 'The user has been successfully edited.', life: 4000 });
+  }
+
+  confirmDeleteUser() {
+    // Implement the actual delete logic here 
+    this.displayDeleteUserDialog = false;
+    this.messageService.add({ severity: 'error', summary: 'User Deleted', detail: 'The user has been successfully deleted.', life: 4000 });
   }
 }

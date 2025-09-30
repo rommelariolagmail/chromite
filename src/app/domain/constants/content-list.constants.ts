@@ -90,11 +90,15 @@ export const CONTENT_LIST: Record<string, contentItem> = {
     title: 'Last Name',
     content: ''
   },
-  userNameLabel: {
+  nameLabel: {
+    title: 'Full Name',
+    content: ''
+  },
+  userNameLabel: { //possibly duplicate depending on the usecase
     title: 'Username',
     content: ''
   },
-  userNamePlaceholder: {
+  userNamePlaceholder: { //possibly duplicate depending on the usecase
     title: 'Username',
     content: ''
   },
@@ -151,5 +155,56 @@ export const CONTENT_LIST: Record<string, contentItem> = {
   noRecordsFoundLabel: {
     title: 'No records found. Try adjusting your search or filters.',
     content: ''
-  }
+  },
+  addUserLabel: {
+    title: 'Add User',
+    content: ''
+  },
+
+  //button labels
+  saveButtonLabel: {
+    title: 'Save',
+    content: ''
+  },
+  cancelButtonLabel: {
+    title: 'Cancel',
+    content: '' 
+  },
+  deleteButtonLabel: {
+    title: 'Delete',
+    content: '' 
+  },
+
+  //input field labels 
+  statusLabel: {
+    title: 'Status',
+    content: ''
+  },
+  groupsLabel: {
+    title: 'Groups',
+    content: ''
+  },
+  groupsNameLabel: {
+    title: 'Group Name',
+    content: ''
+  },
+
+  //others
+  editUserModalHeader: {
+    title: 'Edit User',
+    content: 'User Profile Details'
+  },
+  deleteUserWarning: {
+    title: 'Are you sure you want to delete this user? This action cannot be undone.',
+    content: ''
+  },
+
+  viewLabel: {
+    title: 'View',
+    content: '',
+  },
+  accessLabel: {
+    title: 'Access',
+    content: '',
+  },
 };

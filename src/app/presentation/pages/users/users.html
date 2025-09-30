@@ -5,8 +5,13 @@
       [paginator]="true" [rows]="rowsAmountOptions[0]" [rowsPerPageOptions]="rowsAmountOptions" [showCurrentPageReport]="true" #userDataTable>
 
       <ng-template #caption>
-        <div class="flex">
-          <p-iconfield iconPosition="left" class="ml-auto">
+        <div class="flex gap-4 justify-end">
+          <div> 
+            <button pButton class="p-button-success" [disabled]="!hasEditDeleteAccess" (click)="displayAddUserDialog = true">
+              <i class="pi pi-user-plus"></i> {{CONTENT_LIST['addUserLabel'].title}}
+            </button>
+          </div>
+          <p-iconfield iconPosition="left" class="">
             <p-inputicon>
               <i class="pi pi-search"></i>
             </p-inputicon>
@@ -121,3 +126,101 @@
   </div>
 
 </div>
+
+<p-dialog [header]="CONTENT_LIST['editUserModalHeader'].content" [(visible)]="displayEditUserDialog" [modal]="true" [draggable]="false" [style]="{ width: '1080px', margin: '1rem' }">
+  <div>
+    <div [formGroup]="editUserForm"> 
+      <div class="pt-4 flex gap-4 flex-wrap"> 
+        <div class="w-[100%] md:w-[49%]">
+          <p-floatLabel variant="on">
+            <input pInputText id="name" type="text" class="w-full" formControlName="name"/>
+            <label for="name">{{CONTENT_LIST['nameLabel'].title}}</label>
+          </p-floatLabel>
+        </div>
+        <div class="w-[100%] md:w-[49%]">
+          <p-floatLabel variant="on">
+            <input pInputText id="email" type="text" class="w-full" formControlName="email"/>
+            <label for="email">{{CONTENT_LIST['emailLabel'].title}}</label>
+          </p-floatLabel>
+        </div>
+        <div class="w-[100%] md:w-[49%]">
+          <p-floatLabel variant="on">
+            <input pInputText id="userName" type="text" class="w-full" formControlName="userName"/>
+            <label for="userName">{{CONTENT_LIST['userNameLabel'].title}}</label>
+          </p-floatLabel>
+        </div>
+        <div class="w-[100%] md:w-[49%]">
+          <p-floatLabel variant="on">
+            <input pInputText id="phone" type="text" class="w-full" formControlName="phone"/>
+            <label for="phone">{{CONTENT_LIST['phoneLabel'].title}}</label>
+          </p-floatLabel>
+        </div>
+        <div class="w-[100%] md:w-[49%]">
+          <p-floatLabel variant="on">
+            <input pInputText id="status" type="text" class="w-full" formControlName="status"/>
+            <label for="status">{{CONTENT_LIST['statusLabel'].title}}</label>
+          </p-floatLabel>
+        </div>
+        <div class="w-[100%] md:w-[49%]">
+          <p-floatLabel variant="on">
+            <input pInputText id="groups" type="text" class="w-full" formControlName="groups"/>
+            <label for="groups">{{CONTENT_LIST['groupsLabel'].title}}</label>
+          </p-floatLabel>
+        </div>
+      </div>
+      <div class="flex justify-center gap-4 my-4">
+        <button pButton class="p-button-success" (click)="confirmEditUser()">{{CONTENT_LIST['saveButtonLabel'].title}}</button>
+        <button pButton class="p-button-secondary" (click)="displayEditUserDialog = false">{{CONTENT_LIST['cancelButtonLabel'].title}}</button>
+      </div>
+    </div>
+    <div>
+      <p-table showGridlines stripedRows #userAccessTable [value]="compilationOfPermissions">
+        <ng-template pTemplate="header">
+          <tr>
+            <th rowSpan="2"> <p class="!text-center !mb-0">{{CONTENT_LIST['groupsNameLabel'].title}}</p> </th>
+            @for(column of permissionsHeaders; track column){
+              <th [colSpan]="2" class="!text-center"> <span>{{column}}</span> </th>
+            }
+          </tr>
+          <tr>
+            @for(column of permissionsHeaders; track column){ 
+              <th class="!text-center"> <span>{{CONTENT_LIST['viewLabel'].title}}</span> </th> 
+              <th class="!text-center"> <span>{{CONTENT_LIST['accessLabel'].title}}</span> </th>
+            }
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-row>
+            <tr>
+              <td>{{row.name}}</td>
+               @for(permissions of row.permissions; track permissions) {
+                <td>
+                  <div class="text-center"><p-checkbox [(ngModel)]="permissions.view" [binary]="true" class="pointer-events-none opacity-100"/></div>
+                </td>
+                <td>
+                  <div class="text-center"><p-checkbox [(ngModel)]="permissions.access" [binary]="true" class="pointer-events-none opacity-100"/></div>
+                </td>
+              } 
+            </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</p-dialog>
+
+<p-dialog header="Delete user?" [(visible)]="displayDeleteUserDialog" [modal]="true" [draggable]="false" [style]="{ width: '450px', margin: '1rem' }">
+  <div> 
+    <p>{{CONTENT_LIST['deleteUserWarning'].title}}</p>
+    <div class="flex justify-end gap-2 mt-4">
+      <button pButton class="p-button-danger" (click)="confirmDeleteUser()">{{CONTENT_LIST['deleteButtonLabel'].title}}</button>
+      <button pButton (click)="displayDeleteUserDialog = false">{{CONTENT_LIST['cancelButtonLabel'].title}}</button>
+    </div>
+  </div>
+</p-dialog>
+
+<p-dialog [(visible)]="displayAddUserDialog" [modal]="true" [draggable]="false" [style]="{ width: '1080px', margin: '1rem' }">
+  <div> 
+    <p>Hi! Add user modal is still in progress</p>
+  </div>
+</p-dialog>
+
+<p-toast/>
