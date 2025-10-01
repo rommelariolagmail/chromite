@@ -39,9 +39,9 @@ import { IMAGES_LIST } from '../../../domain/constants/img-list.constants';
     Dialog, 
     NgOptimizedImage],
   providers: [LoginUserHandler, RegisterUserHandler],
-  templateUrl: 'auth.html'
+  templateUrl: 'login-register.html'
 })
-export class Auth implements OnInit {
+export class LoginRegister implements OnInit {
   private fb: FormBuilder = inject(FormBuilder);
   private router: Router = inject(Router);
   private loginUserHandler = inject(LoginUserHandler);

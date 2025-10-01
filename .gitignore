@@ -45,3 +45,5 @@ Thumbs.db
 /chromite.esproj.user
 /chromite.esproj.user
 /chromite.esproj.user
+.github/copilot-instructions.md
+.vscode/settings.json

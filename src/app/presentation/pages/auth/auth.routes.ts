@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
 import { Access } from './access';
-import { Auth } from './auth';
 import { Error } from './error';
+import { LandingPageComponent } from '../landing-page/landing-page';
 
 export default [
-  { path: '', component: Auth },
+  { path: '', component: LandingPageComponent },
   { path: 'access', component: Access },
   { path: 'error', component: Error },
 ] as Routes;
