@@ -37,6 +37,7 @@
           </th>
           }
         </tr>
+        <!-- End of Column Headers Row -->
 
         <!-- Filter Row -->
         <tr>
@@ -81,15 +82,18 @@
             </p-columnFilter>
           </th>
           }
-          @if(column.filterType === 'none') {
-          <th></th>
-          }
+          @if(column.filterType === 'none') { <th></th> }
           }
         </tr>
+        <!-- End of Filter Row -->
       </ng-template>
 
       <!-- p-table will call this template once per user -->
       <!-- `pTemplate="body"` defines how the table body is rendered. -->
+      <!-- 
+        TODO: optimize the generation of the table body
+        this can still be improved and made dynamic 
+      -->
       <ng-template pTemplate="body" let-user>
         <!-- the word 'user' from `let-user` is changeable, but it must match the context -->
         <tr>
@@ -122,6 +126,7 @@
           </td>
         </tr>
       </ng-template>
+      <!-- template for the empty message or when no row to display when filtering -->
       <ng-template #emptymessage>
         <tr>
           <td [colSpan]="tableColumns.length+1" class="!text-center">{{CONTENT_LIST['noRecordsFoundLabel'].title}}</td>
@@ -131,7 +136,9 @@
   </div>
 
 </div>
-
+<!--  
+  TODO: optimize the inline styling of the dialogs and every component that uses inline styles
+-->
 <p-dialog [header]="CONTENT_LIST['editUserModalHeader'].content" [(visible)]="displayEditUserDialog" [modal]="true"
   [draggable]="false" [style]="{ maxWidth: '900px', minWidth:'292px', margin: '1rem', width: '100%' }">
   <div class="flex flex-col gap-4">
@@ -236,6 +243,7 @@
   </div>
 </p-dialog>
 
+<!-- TODO: update this modal when the user microservice is ready -->
 <p-dialog [(visible)]="displayAddUserDialog" [modal]="true" [draggable]="false"
   [style]="{ width: '1080px', margin: '1rem' }">
   <div>
