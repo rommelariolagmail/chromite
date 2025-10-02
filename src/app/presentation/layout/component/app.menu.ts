@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 import { AppMenuitem } from './app.menuitem';
+import { ROUTES_LIST } from '../../../domain/constants/route-list.constants';
 
 /**
  * 1. i need to understand and take control of this component.
@@ -79,7 +80,7 @@ export class AppMenu {
               {
                 label: 'Login',
                 icon: 'pi pi-fw pi-sign-in',
-                routerLink: ['/auth']
+                routerLink: [ROUTES_LIST.LANDING_PAGE]
               },
               {
                 label: 'Error',

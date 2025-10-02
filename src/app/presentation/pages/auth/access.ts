@@ -4,6 +4,9 @@ import { ButtonModule } from 'primeng/button';
 import { RippleModule } from 'primeng/ripple';
 import { AppFloatingConfigurator } from '../../layout/component/app.floatingconfigurator';
 
+/**
+ * TODO: DELETE THIS, as of october 2, this is no longer needed for the backoffice!
+ */
 @Component({
   selector: 'app-access',
   standalone: true,

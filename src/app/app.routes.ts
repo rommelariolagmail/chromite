@@ -5,6 +5,7 @@ import { Notfound } from './presentation/pages/notfound/notfound';
 import { AuthGuard } from './presentation/pages/service/route-guards/auth.guard';
 import { LoginGuard } from './presentation/pages/service/route-guards/login.guard';
 import { UsersComponent } from './presentation/pages/users/users';
+import { ROUTES_LIST } from './domain/constants/route-list.constants';
 
 export const appRoutes: Routes = [
   {
@@ -19,6 +20,6 @@ export const appRoutes: Routes = [
     ]
   },
   { path: 'notfound', component: Notfound },
-  { path: 'auth', canActivate: [LoginGuard], loadChildren: () => import('./presentation/pages/auth/auth.routes') },
+  { path: ROUTES_LIST.LANDING_PAGE, canActivate: [LoginGuard], loadChildren: () => import('./presentation/pages/landing-page/landing-page.routes') },
   { path: '**', redirectTo: '/notfound' }
 ];

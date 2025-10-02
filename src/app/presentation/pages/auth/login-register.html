@@ -1,17 +1,10 @@
 <!-- <app-floating-configurator /> -->
-<div>
-  <div class="p-4 flex justify-between items-center">
-    <section>
-      <img [ngSrc]="IMAGES_LIST.mobileLogo" alt="mobile brand logo" height="72" width="72" class="block sm:hidden" priority />
-      <img [ngSrc]="IMAGES_LIST.desktopLogo" alt="desktop brand logo" height="72" width="200" class="hidden sm:block" priority />
-    </section>
-    <section class="flex gap-4">
-      <p-button label="Login" [raised]="true" severity="success" (click)="showDialog('login')" />
-      <p-button [label]="content['affiliateRegistrationLabel'].title" [raised]="true" severity="success"
-        (click)="showDialog('register')" />
-    </section>
-  </div>
-</div>
+
+<section class="flex gap-4">
+  <p-button label="Login" [raised]="true" severity="success" (click)="showDialog('login')" />
+  <p-button [label]="content['affiliateRegistrationLabel'].title" [raised]="true" severity="success"
+    (click)="showDialog('register')" />
+</section>
 <p-dialog [header]="activeForm === 'login' ? content['loginLabel'].title : content['affiliateRegistrationLabel'].title"
   [modal]="true" [(visible)]="visible" [draggable]="false" [style]="{ width: '450px', margin: '1rem' }">
   @if(activeForm === 'login') {

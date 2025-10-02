@@ -1,4 +1,24 @@
-<app-login-register></app-login-register>
 <div>
-  <div>content here</div>
+  <div class="p-4 flex justify-between items-center overflow-hidden gap-4">
+    <img [ngSrc]="IMAGES_LIST.mobileLogo" alt="mobile brand logo" height="60" width="60"
+      class="block sm:hidden !max-h-[60px]" priority>
+    <img [ngSrc]="IMAGES_LIST.desktopLogo" alt="desktop brand logo" height="60" width="200"
+      class="hidden sm:block !max-h-[60px]" priority>
+    <app-login-register></app-login-register>
+  </div>
+  <div class="bg-black landing-page__hero">
+    <div>
+      @for(item of heroBannerContent; track $index){
+        <p class="text-primary">{{ item }}</p>
+      }
+      <button pButton class="text-primary"> Join Now </button> <!-- Add this to content list -->
+    </div>
+  </div>
+  <div class="landing-page__menus"> 
+    <p></p>
+  </div>
+  <router-outlet></router-outlet>
+  <div class="landing-page__footer">
+    <p>Footer content here</p>
+  </div>
 </div>

@@ -19,7 +19,6 @@ import { LoginUserHandler } from '../../../application/handlers/user/login-user.
 import { RegisterQuery } from '../../../application/queries/register.query';
 import { RegisterUserHandler } from '../../../application/handlers/user/register-user.handler';
 import { Message } from 'primeng/message';
-import { NgOptimizedImage } from "@angular/common";
 import { IMAGES_LIST } from '../../../domain/constants/img-list.constants';
 @Component({
   selector: 'app-login-register',
@@ -36,8 +35,8 @@ import { IMAGES_LIST } from '../../../domain/constants/img-list.constants';
     TabsModule,
     FloatLabelModule,
     Message,
-    Dialog, 
-    NgOptimizedImage],
+    Dialog,
+  ],
   providers: [LoginUserHandler, RegisterUserHandler],
   templateUrl: 'login-register.html'
 })
