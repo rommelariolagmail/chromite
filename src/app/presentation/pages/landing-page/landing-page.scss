@@ -1,5 +1,7 @@
-.landing-page__hero {
-  background-image: url('/images/Affiliates.png');
-  background-position: center;
-  background-size: cover;
+.landing-page {
+  &__hero {
+    background-image: url("/images/Affiliates.png");
+    background-position: center;
+    background-size: cover;
+  } 
 }
