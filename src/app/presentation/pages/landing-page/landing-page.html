@@ -1,4 +1,4 @@
-<div>
+<div class="bg-surface-200 dark:!bg-surface-950">
   <div class="p-4 flex justify-between items-center overflow-hidden gap-4">
     <img [ngSrc]="IMAGES_LIST.mobileLogo" alt="mobile brand logo" height="60" width="60"
       class="block sm:hidden !max-h-[60px]" priority>
@@ -7,14 +7,14 @@
     <app-login-register></app-login-register>
   </div>
   <div class="bg-black landing-page__hero">
-    <div>
+    <div class="m-auto p-4 max-w-[1080px]">
       @for(item of heroBannerContent; track $index){
       <p class="text-primary">{{ item }}</p>
       }
       <button pButton class="text-primary"> Join Now </button> <!-- Add this to content list -->
     </div>
   </div>
-  <div class="max-w-[1080px] m-auto p-4"> <!-- kaka proud to ah-->
+  <div class="max-w-[1080px] m-auto p-4">
 
     <div class="card">
       <div class="flex flex-col md:flex-row justify-center items-center gap-6">
@@ -48,6 +48,38 @@
         </p-card>
         }
       </div>
+    </div>
+
+    <div class="card flex !rounded-xl !bg-surface-100 dark:!bg-surface-900 !p-4 gap-4"> <!-- change the bg color for dark mode later! -->
+      <!-- Sidebar (First Child) -->
+      <p-card class="w-1/4 !bg-surface-0 dark:!bg-surface-800 !p-0 h-min">
+        <!-- Sidebar content goes here -->
+        <h2 class="font-bold !text-red-600 mb-4 text-center">Information</h2> <!-- Add this to content list, then update the styling -->
+         
+        <p-menu [model]="items"></p-menu>
+      </p-card>
+
+      <!-- Main Content (Second Child) -->
+      <p-card class="w-3/4 !bg-surface-0 dark:!bg-surface-800 p-6"> <!-- change the bg color for dark mode later! -->
+         <!-- put dynamic content here-->
+          @switch (contentToDisplay) {
+            @case ('affiliateProgram') {
+              <p>Affiliate Program Content</p>
+            }
+            @case ('linksAndCreative') {
+              <p>Links And Creative Content</p>
+            }
+            @case ('earnings') {
+              <p>Earnings Content</p>
+            }
+            @case ('commissions') {
+              <p>Commissions Content</p>
+            }
+            @case ('termsAndConditions') {
+              <p>Terms And Conditions Content</p>
+            }
+          }
+      </p-card>
     </div>
   </div>
 

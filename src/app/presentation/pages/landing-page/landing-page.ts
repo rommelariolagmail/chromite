@@ -6,8 +6,9 @@ import { ImageModule } from 'primeng/image';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
+import { MenuModule } from 'primeng/menu';
 
-interface cardDiKoAlamName {
+interface informationCard {
   imagePath: string;
   title: string;
   content: string;
@@ -15,23 +16,63 @@ interface cardDiKoAlamName {
 @Component({
   selector: 'app-landing-page',
   templateUrl: './landing-page.html',
-  imports: [LoginRegister, NgOptimizedImage, ImageModule, RouterModule, ButtonModule, CardModule],
+  imports: [LoginRegister, NgOptimizedImage, ImageModule, RouterModule, ButtonModule, CardModule, MenuModule],
   styleUrls: ['./landing-page.scss'],
   providers: [],
 })
 export class LandingPageComponent implements OnInit {
 
   heroBannerContent: string[] = [];
-  cardList: cardDiKoAlamName[] = [];
+  cardList: informationCard[] = [];
   IMAGES_LIST = IMAGES_LIST;
+  contentToDisplay = 'affiliateProgram';
+  items = [
+    {
+      label: 'Affiliate Program',
+      icon: 'pi pi-user', 
+      command: () => {
+        this.contentToDisplay = 'affiliateProgram';
+      }
+    },
+    {
+      label: 'Links And Creative',
+      icon: 'pi pi-cog',
+      command: () => {
+        this.contentToDisplay = 'linksAndCreative';
+      }
+    },
+    {
+      label: 'Earnings',
+      icon: 'pi pi-cog',
+      styleClass: 'active-menu-item',
+      command: () => {
+        this.contentToDisplay = 'earnings';
+      }
+    },
+    {
+      label: 'Commissions',
+      icon: 'pi pi-gift',
+      command: () => {
+        this.contentToDisplay = 'commissions';
+      }
+    },
+    {
+      label: 'Terms & Conditions',
+      icon: 'pi pi-file',
+      command: () => {
+        this.contentToDisplay = 'termsAndConditions';
+      }
+    }
+  ];
   constructor() { }
 
   ngOnInit(): void {
     this.fetchData();
+    //TODO: stop with the dashboard for now and focus on the login and registration API Integration
   }
 
   fetchData() {
-    //make an api request, because this labels are dynami, for now just fake it
+    //make an api request because this labels are dynamic, for now just fake it
     let fakeResponse = {
       heroBannerContent: [
         '✓ Top Performing Brand',
