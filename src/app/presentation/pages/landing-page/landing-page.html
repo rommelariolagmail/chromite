@@ -11,7 +11,7 @@
       @for(item of heroBannerContent; track $index){
       <p class="text-primary">{{ item }}</p>
       }
-      <button pButton class="text-primary"> Join Now </button> <!-- Add this to content list -->
+      <button pButton class="text-primary" (click)="openLoginModal()"> Join Now </button> <!-- Add this to content list -->
     </div>
   </div>
   <div class="max-w-[1080px] m-auto p-4">

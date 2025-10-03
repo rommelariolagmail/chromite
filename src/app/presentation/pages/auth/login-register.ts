@@ -20,6 +20,16 @@ import { RegisterQuery } from '../../../application/queries/register.query';
 import { RegisterUserHandler } from '../../../application/handlers/user/register-user.handler';
 import { Message } from 'primeng/message';
 import { IMAGES_LIST } from '../../../domain/constants/img-list.constants';
+import { SelectModule } from 'primeng/select';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { InputGroupModule } from 'primeng/inputgroup';
+import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
+
+interface Country {
+  name: string;
+  code: string;
+}
 @Component({
   selector: 'app-login-register',
   standalone: true,
@@ -36,6 +46,11 @@ import { IMAGES_LIST } from '../../../domain/constants/img-list.constants';
     FloatLabelModule,
     Message,
     Dialog,
+    SelectModule,
+    IconFieldModule,
+    InputIconModule,
+    InputGroupModule,
+    InputGroupAddonModule,
   ],
   providers: [LoginUserHandler, RegisterUserHandler],
   templateUrl: 'login-register.html'
@@ -54,33 +69,39 @@ export class LoginRegister implements OnInit {
 
   loginFormControlNameList: string[] = [];
   registerFormControlNameList: string[] = [];
-
+  countriesList: Country[] = [];
   loginForm = this.fb.group({
     emailOrUserName: ['', Validators.required],
     password: ['', Validators.required],
     rememberMe: [false],
   })
 
+  //the arrangement of the form dictates the order of the form fields in the UI
   registerForm = this.fb.group({
     companyName: [''],
+    country: ['', Validators.required], //special case: dropdown
+    city: [''],
+    state: [''], 
+    address: [''],
+    zipcode: [''], //special case: numerical only
+    email: ['', Validators.required],
+    phone: ['', Validators.required], //special case: numerical only
+    userName: ['', Validators.required],
+    password: ['', Validators.required], //special case: prime ng password component
+    confirmPassword: ['', Validators.required], //special case: prime ng password component
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
-    address: [''],
-    city: [''],
-    country: ['', Validators.required],
-    state: [''],
-    zipcode: [''],
-    phone: ['', Validators.required],
-    email: ['', Validators.required],
-    userName: ['', Validators.required],
-    password: ['', Validators.required],
-    confirmPassword: ['', Validators.required],
     referralId: [''],
     termsAndCondition: [false, Validators.requiredTrue],
   })
 
   ngOnInit() {
     this.generateFormControlNameList();
+    this.fetchCountries();
+
+    this.registerForm.valueChanges.subscribe((value) => {
+      console.log(value);
+    })
   }
 
   login() {
@@ -148,5 +169,61 @@ export class LoginRegister implements OnInit {
     this.registerFormControlNameList = Object.keys(this.registerForm.controls);
     //remove 'termsAndCondition' from the list
     this.registerFormControlNameList = this.registerFormControlNameList.filter(name => name !== 'termsAndCondition');
+    
+    // i need to make this more dynamic, 
+    // i need icons for each form control, 
+    // make this an object not an array
+  }
+
+  fetchCountries() {
+    // check a service if it already has the countries list
+    // if not, make a request to the backend to fetch the countries list
+    this.countriesList = [
+      { name: 'United States', code: 'US' },
+      { name: 'Canada', code: 'CA' },
+      { name: 'United Kingdom', code: 'UK' },
+      { name: 'Philippines', code: 'PH' },
+      { name: 'Australia', code: 'AU' },
+      { name: 'Germany', code: 'DE' },
+      { name: 'France', code: 'FR' },
+      { name: 'India', code: 'IN' },
+      { name: 'Japan', code: 'JP' },
+      { name: 'China', code: 'CN' },
+      { name: 'Brazil', code: 'BR' },
+      { name: 'South Africa', code: 'ZA' },
+      { name: 'Mexico', code: 'MX' },
+      { name: 'Italy', code: 'IT' },
+      { name: 'Spain', code: 'ES' },
+      { name: 'Netherlands', code: 'NL' },
+      { name: 'Sweden', code: 'SE' },
+      { name: 'Norway', code: 'NO' },
+      { name: 'Denmark', code: 'DK' },
+      { name: 'Finland', code: 'FI' },
+      { name: 'Russia', code: 'RU' },
+      { name: 'Turkey', code: 'TR' },
+      { name: 'Argentina', code: 'AR' },
+      { name: 'Chile', code: 'CL' },
+      { name: 'Colombia', code: 'CO' },
+      { name: 'Peru', code: 'PE' },
+      { name: 'Venezuela', code: 'VE' },
+      { name: 'New Zealand', code: 'NZ' },
+      { name: 'Singapore', code: 'SG' },
+      { name: 'Malaysia', code: 'MY' },
+      { name: 'Thailand', code: 'TH' },
+      { name: 'Vietnam', code: 'VN' },
+      { name: 'Indonesia', code: 'ID' },
+      { name: 'South Korea', code: 'KR' },
+      { name: 'Saudi Arabia', code: 'SA' },
+      { name: 'United Arab Emirates', code: 'AE' },
+      { name: 'Egypt', code: 'EG' },
+      { name: 'Nigeria', code: 'NG' },
+      { name: 'Kenya', code: 'KE' },
+      { name: 'Ghana', code: 'GH' },
+    ]
+  }
+
+  resetForms() {
+    this.loginForm.reset();
+    this.registerForm.reset();
   }
 }

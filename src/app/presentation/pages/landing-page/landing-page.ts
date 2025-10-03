@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LoginRegister } from '../auth/login-register';
 import { NgOptimizedImage } from "@angular/common";
 import { IMAGES_LIST } from '../../../domain/constants/img-list.constants';
@@ -22,6 +22,7 @@ interface informationCard {
 })
 export class LandingPageComponent implements OnInit {
 
+  @ViewChild(LoginRegister) loginRegisterComponent!: LoginRegister;
   heroBannerContent: string[] = [];
   cardList: informationCard[] = [];
   IMAGES_LIST = IMAGES_LIST;
@@ -108,5 +109,9 @@ export class LandingPageComponent implements OnInit {
 
     this.heroBannerContent = fakeResponse.heroBannerContent;
     this.cardList = fakeResponse.cardList;
+  }
+
+  openLoginModal() {
+    this.loginRegisterComponent.showDialog('login');
   }
 }

@@ -6,7 +6,8 @@
     (click)="showDialog('register')" />
 </section>
 <p-dialog [header]="activeForm === 'login' ? content['loginLabel'].title : content['affiliateRegistrationLabel'].title"
-  [modal]="true" [(visible)]="visible" [draggable]="false" [style]="{ width: '450px', margin: '1rem' }">
+  [modal]="true" [(visible)]="visible" [draggable]="false" [style]="{ width: '450px', margin: '1rem' }"
+  (onHide)="resetForms()">
   @if(activeForm === 'login') {
   <div [formGroup]="loginForm" class="flex flex-col gap-4 mt-2">
     @for(control of loginFormControlNameList; track control){
@@ -37,19 +38,69 @@
   } @else {
   <div [formGroup]="registerForm" class="flex flex-col gap-4 mt-2">
     @for (control of registerFormControlNameList; track control) {
-    <div>
-      <p-floatlabel variant="on">
-        <input pInputText [id]="control" type="text" class="w-full" [formControlName]="control" />
-        <label [for]="control">{{content[control+'Label'].title}}
-          @if(registerForm.get(control)?.hasValidator(Validators.required)){
-          <span class="text-[red]">*</span>
-          }
-        </label>
-      </p-floatlabel>
-      @if(registerForm.get(control)?.touched && registerForm.get(control)?.invalid){
-      <span class="text-sm ml-2 mt-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+      @if(control === 'country'){
+        <p-inputgroup>
+          <p-inputgroup-addon>
+            <i class="pi pi-map"></i>
+          </p-inputgroup-addon>
+
+          <p-floatlabel variant="on">
+            <p-select [id]="control" [options]="countriesList" optionLabel="name" optionValue="code" [filter]="true"
+              filterBy="name" class="w-full" [formControlName]="control">
+              <ng-template #selectedItem let-selectedOption> <!-- #selectedItem is a prime-ng reserved keyword? -->
+                <div class="flex items-center gap-2">
+                  <img src="https://primefaces.org/cdn/primeng/images/demo/flag/flag_placeholder.png"
+                    [class]="'flag flag-' + selectedOption.code.toLowerCase()" style="width: 18px" />
+                  <div>{{ selectedOption.name }}</div>
+                </div>
+              </ng-template>
+              <ng-template #item let-country> <!-- #item is a prime-ng reserved keyword? -->
+                <div class="flex items-center gap-2">
+                  <img src="https://primefaces.org/cdn/primeng/images/demo/flag/flag_placeholder.png"
+                    [class]="'flag flag-' + country.code.toLowerCase()" style="width: 18px" />
+                  <div>{{ country.name }}</div>
+                </div>
+              </ng-template>
+            </p-select>
+            <label [for]="control">{{content[control+'Label'].title}}
+              @if(registerForm.get(control)?.hasValidator(Validators.required)){
+                <span class="text-[red]">*</span>
+              }
+            </label>
+          </p-floatlabel>
+        </p-inputgroup>
       }
-    </div>
+      @else if(control === 'phone'){
+        <p-floatlabel variant="on">
+          <p-iconfield>
+            <p-inputicon class="pi pi-phone" />
+            <input pInputText [id]="control" type="text" class="w-full" [formControlName]="control" maxlength="15" />
+            <label [for]="control">{{content[control+'Label'].title}}
+              @if(registerForm.get(control)?.hasValidator(Validators.required)){
+                <span class="text-[red]">*</span>
+              }
+            </label>
+          </p-iconfield>
+          @if(registerForm.get(control)?.touched && registerForm.get(control)?.invalid){
+            <span class="text-sm ml-2 mt-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+          }
+        </p-floatlabel>
+      }
+      @else{
+        <div>
+          <p-floatlabel variant="on">
+            <input pInputText [id]="control" type="text" class="w-full" [formControlName]="control" />
+            <label [for]="control">{{content[control+'Label'].title}}
+              @if(registerForm.get(control)?.hasValidator(Validators.required)){
+              <span class="text-[red]">*</span>
+              }
+            </label>
+          </p-floatlabel>
+          @if(registerForm.get(control)?.touched && registerForm.get(control)?.invalid){
+            <span class="text-sm ml-2 mt-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+          }
+        </div>
+      }
     }
 
     <div class="flex gap-2">
