@@ -8,11 +8,31 @@ export class UpsertWalletHandler {
 
   upsertWallet(command: UpsertWalletCommand) {
     const gqlMutation = `
-      mutation($walletId: Long, $userId: Long!, $accountId: Long!, $currencyCode: String!, $balance: Decimal!) {
-        upsertWallet(walletId: $walletId, userId: $userId, accountId: $accountId, currencyCode: $currencyCode, balance: $balance) {
-          data { walletId userId accountId currencyCode balance }
-        }
-      }`;
+      mutation( 
+        $userId: Long!,
+        $accountId: Long!, 
+        $currencyCode: String!, 
+        $balance: Decimal!,
+        $type: WalletType!,
+        ) {
+          upsertWallet( 
+            input: {
+              userId: $userId, 
+              accountId: $accountId, 
+              currencyCode: $currencyCode,
+              balance: $balance,
+              type: $type,
+            }
+          ) {
+            data { 
+              userId 
+              accountId 
+              currencyCode 
+              balance
+              type
+            }
+          }
+        }`;
     return this.mediator.sendCommand(gqlMutation, command);
   }
 }
