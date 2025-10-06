@@ -20,6 +20,7 @@ export const appConfig: ApplicationConfig = {
           uri: 'https://localhost:7102/graphql/',
           headers: {
             'X-Brand-Code': 'brandA',   // ✅ custom header
+            'Authorization': `Bearer ${localStorage.getItem('token')}` // ✅ auth token
           },
         }),
         cache: new InMemoryCache(),
