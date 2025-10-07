@@ -1,30 +1,16 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
-import { CheckboxModule } from 'primeng/checkbox';
-import { InputTextModule } from 'primeng/inputtext';
-import { PasswordModule } from 'primeng/password';
-import { RippleModule } from 'primeng/ripple';
 import { FormBuilder } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CONTENT_LIST } from '../../../domain/constants/content-list.constants';
-import { CardModule } from 'primeng/card';
-import { TabsModule } from 'primeng/tabs';
-import { FloatLabelModule } from 'primeng/floatlabel';
-import { Dialog } from 'primeng/dialog';
 import { LoginQuery } from '../../../application/queries/login.query';
 import { LoginUserHandler } from '../../../application/handlers/user/login-user.handler';
 import { RegisterQuery } from '../../../application/queries/register.query';
 import { RegisterUserHandler } from '../../../application/handlers/user/register-user.handler';
-import { Message } from 'primeng/message';
 import { IMAGES_LIST } from '../../../domain/constants/img-list.constants';
-import { SelectModule } from 'primeng/select';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
+import { PRIME_NG_IMPORTS } from '../../../shared/prime-ng-imports';
 
 interface Country {
   name: string;
@@ -33,25 +19,7 @@ interface Country {
 @Component({
   selector: 'app-login-register',
   standalone: true,
-  imports: [ReactiveFormsModule,
-    ButtonModule,
-    CheckboxModule,
-    InputTextModule,
-    PasswordModule,
-    FormsModule,
-    RouterModule,
-    RippleModule,
-    CardModule,
-    TabsModule,
-    FloatLabelModule,
-    Message,
-    Dialog,
-    SelectModule,
-    IconFieldModule,
-    InputIconModule,
-    InputGroupModule,
-    InputGroupAddonModule,
-  ],
+  imports: [ReactiveFormsModule, FormsModule, RouterModule, ...PRIME_NG_IMPORTS],
   providers: [LoginUserHandler, RegisterUserHandler],
   templateUrl: 'login-register.html'
 })

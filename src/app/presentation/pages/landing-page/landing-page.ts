@@ -44,8 +44,7 @@ export class LandingPageComponent implements OnInit {
     },
     {
       label: 'Earnings',
-      icon: 'pi pi-cog',
-      styleClass: 'active-menu-item',
+      icon: 'pi pi-cog', 
       command: () => {
         this.contentToDisplay = 'earnings';
       }

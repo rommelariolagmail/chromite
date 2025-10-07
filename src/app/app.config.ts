@@ -13,7 +13,16 @@ export const appConfig: ApplicationConfig = {
     provideRouter(appRoutes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }), withEnabledBlockingInitialNavigation()),
     provideHttpClient(withFetch()),
     provideAnimationsAsync(),
-    providePrimeNG({ theme: { preset: Aura, options: { darkModeSelector: '.app-dark' } } }),
+    providePrimeNG({ 
+      theme: { 
+        preset: Aura, 
+        options: { 
+          darkModeSelector: '.app-dark' 
+        } 
+      },
+      // inputVariant: 'filled', this is 'outlined' by default, i just add it here so i can 'see' it
+      // ripple: true this is disabled by default, i just add it here so i can 'see' it
+    }),
     provideApollo(() => {
       return new ApolloClient({
         link: new HttpLink({
