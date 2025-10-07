@@ -1,0 +1,110 @@
+<div class="card">
+  <div>
+    <p-table [columns]="tableColumns" [value]="gamesList" [tableStyle]="{ 'min-width': '50rem' }" stripedRows
+      [paginator]="true" [rows]="rowsAmountOptions[0]" [rowsPerPageOptions]="rowsAmountOptions"
+      [showCurrentPageReport]="true" #gamesDataTable>
+
+      <ng-template #caption>
+        <div class="flex gap-4 justify-end">
+          <p-iconfield iconPosition="left" class="">
+            <p-inputicon>
+              <i class="pi pi-search"></i>
+            </p-inputicon>
+            <!-- filterGlobal() is a primeNg function! -->
+            <input pInputText type="text" (input)="gamesDataTable.filterGlobal($event.target.value, 'contains')"
+              placeholder="{{CONTENT_LIST['searchLabel'].title}}" />
+          </p-iconfield>
+        </div>
+      </ng-template>
+
+      <!-- `pTemplate="header"` defines how the table header is rendered. -->
+      <ng-template pTemplate="header">
+        <!-- Column Headers Row -->
+        <tr>
+          @for(column of tableColumns; track $index){
+          <th [pSortableColumn]="column.sortable ? column.field : undefined">
+            <div [ngClass]="'text-' + column.textAlign">
+              {{ column.header }}
+              @if(column.sortable){ <p-sortIcon field="{{ column.field }}" /> }
+            </div>
+          </th>
+          }
+        </tr>
+        <!-- End of Column Headers Row -->
+
+        <!-- Filter Row -->
+        <tr>
+          @for(column of tableColumns; track column) {
+          @if(column.filterType === 'text') {
+          <th>
+            <p-columnFilter type="text" field="{{ column.field }}" placeholder="{{ column.header }}"
+              ariaLabel="Filter {{ column.header }}" filterOn="input" [showMenu]="column.filterShowMenu">
+              <ng-template #filter let-value let-filter="filterCallback">
+                <input pInputText type="text" [id]="'filter-' + column.field" [ngModel]="value"
+                  (ngModelChange)="filter($event)"
+                  [placeholder]="CONTENT_LIST['filterLabel'].title + ' ' + column.header"
+                  [ngClass]="column.filterInputWidth" />
+              </ng-template>
+            </p-columnFilter>
+          </th>
+          }
+          @if(column.filterType === 'single-select' || column.filterType === 'multi-select') {
+          <th>
+            <p-columnFilter [field]="column.field" [matchMode]="column.filterType === 'single-select' ? 'equals' : 'in'"
+              [showMenu]="column.filterShowMenu">
+              <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                @if(column.filterType === 'single-select') {
+                <p-select [options]="column.filterOptions" (onChange)="filter($event.value)"
+                  [placeholder]="CONTENT_LIST['selectLabel'].title" appendTo="body" [showClear]="true"
+                  style="min-width: 10rem">
+                  <ng-template let-option #item>
+                    <p-tag [value]="option" />
+                  </ng-template>
+                </p-select>
+                }
+                @if(column.filterType === 'multi-select') {
+                <p-multiselect [options]="column.filterOptions" (onChange)="filter($event.value)"
+                  [placeholder]="CONTENT_LIST['selectLabel'].title" appendTo="body" style="min-width: 12rem"
+                  [panelStyle]="{ minWidth: '12rem' }">
+                  <ng-template let-option #item>
+                    <span>{{ option }}</span>
+                  </ng-template>
+                </p-multiselect>
+                }
+              </ng-template>
+            </p-columnFilter>
+          </th>
+          }
+          @if(column.filterType === 'none') { <th></th> }
+          }
+        </tr>
+        <!-- End of Filter Row -->
+      </ng-template>
+      <ng-template pTemplate="body" let-game>
+        <tr>
+          <td><span>{{ game.id }}</span></td>
+          <td><span>{{ game.gameName }}</span></td>
+          <td><span>{{ game.provider }}</span></td>
+          <td><span>{{ game.enabled }}</span></td>
+          <td><p-tag>{{ game.priority }}</p-tag></td>
+          <td><p-tag>{{ game.genre }}</p-tag></td>
+          <td>
+            <div class="flex gap-2 justify-evenly items-center">
+              <button [disabled]="!hasEditDeleteAccess" (click)="editGame(game.id)"
+                class="cursor-pointer p-2 rounded hover:bg-neutral-300 dark:hover:bg-neutral-700"
+                [ngClass]="{'opacity-50 pointer-events-none cursor-default': !hasEditDeleteAccess}">
+                <i class="pi pi-user-edit !text-[1.25rem]"></i>
+              </button>
+              <button [disabled]="!hasEditDeleteAccess" (click)="deleteGame(game.id)"
+                class="cursor-pointer p-2 rounded hover:bg-neutral-300 dark:hover:bg-neutral-700"
+                [ngClass]="{'opacity-50 pointer-events-none cursor-default': !hasEditDeleteAccess}">
+                <i class="pi pi-trash !text-[1.25rem] !text-red-500"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+  </div>
+</div>

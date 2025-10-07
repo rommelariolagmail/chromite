@@ -6,6 +6,7 @@ import { AuthGuard } from './presentation/pages/service/route-guards/auth.guard'
 import { LoginGuard } from './presentation/pages/service/route-guards/login.guard';
 import { UsersComponent } from './presentation/pages/users/users';
 import { ROUTES_LIST } from './domain/constants/route-list.constants';
+import { GamesComponent } from './presentation/pages/games/games';
 
 export const appRoutes: Routes = [
   {
@@ -16,7 +17,8 @@ export const appRoutes: Routes = [
       { path: '', component: Dashboard },
       { path: 'uikit', loadChildren: () => import('./presentation/pages/uikit/uikit.routes') },
       { path: 'pages', loadChildren: () => import('./presentation/pages/pages.routes') },
-      { path: 'users', component: UsersComponent }
+      { path: 'users', component: UsersComponent },
+      { path: 'games', component: GamesComponent },
     ]
   },
   { path: 'notfound', component: Notfound },

@@ -49,6 +49,21 @@ export class AppMenu {
         ],
       },
       {
+        label: 'Games',
+        items: [
+          {
+            label: 'Games',
+            icon: 'pi pi-fw pi-user',
+            routerLink: ['/games/']
+          },
+          {
+            label: 'Providers',
+            icon: 'pi pi-fw pi-users',
+            routerLink: ['/providers/']
+          },
+        ],
+      },
+      {
         label: 'UI Components',
         items: [
           { label: 'Form Layout', icon: 'pi pi-fw pi-id-card', routerLink: ['/uikit/formlayout'] },
