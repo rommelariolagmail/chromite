@@ -67,7 +67,7 @@
             </p-select>
             <label [for]="control">{{content[control+'Label'].title}}
               @if(registerForm.get(control)?.hasValidator(Validators.required)){
-                <span class="text-[red]">*</span>
+                <span class="text-red-500">*</span>
               }
             </label>
           </p-floatlabel>
@@ -80,12 +80,12 @@
             <input pInputText [id]="control" type="text" class="w-full" [formControlName]="control" maxlength="15" />
             <label [for]="control">{{content[control+'Label'].title}}
               @if(registerForm.get(control)?.hasValidator(Validators.required)){
-                <span class="text-[red]">*</span>
+                <span class="text-red-500">*</span>
               }
             </label>
           </p-iconfield>
           @if(registerForm.get(control)?.touched && registerForm.get(control)?.dirty &&registerForm.get(control)?.invalid){
-            <span class="text-sm ml-2 mt-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+            <span class="text-sm ml-2 mt-2 text-red-500">{{content['requiredErrorMessage'].title}}</span>
           }
         </p-floatlabel>
       }
@@ -106,12 +106,12 @@
             </p-password>
             <label [for]="control">{{content[control+'Label'].title}} 
               @if(registerForm.get(control)?.hasValidator(Validators.required)){
-              <span class="text-[red]">*</span>
+              <span class="text-red-500">*</span>
               }
             </label>
           </p-floatlabel>
           @if(registerForm.get(control)?.touched && registerForm.get(control)?.dirty && registerForm.get(control)?.invalid){
-            <span class="text-sm ml-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+            <span class="text-sm ml-2 text-red-500">{{content['requiredErrorMessage'].title}}</span>
           }
         </div>
       }
@@ -121,16 +121,16 @@
             <p-password [id]="control" [feedback]="false" fluid  [toggleMask]="true" [formControlName]="control"/>
             <label [for]="control">{{content[control+'Label'].title}} 
               @if(registerForm.get(control)?.hasValidator(Validators.required)){
-              <span class="text-[red]">*</span>
+              <span class="text-red-500">*</span>
               }
             </label>
           </p-floatlabel>
           @if(registerForm.get(control)?.touched && registerForm.get(control)?.dirty && registerForm.get(control)?.invalid){
-            <span class="text-sm ml-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+            <span class="text-sm ml-2 text-red-500">{{content['requiredErrorMessage'].title}}</span>
           }
           @if(control === 'confirmPassword' && registerForm.get(control)?.value !== registerForm.get('password')?.value &&
            registerForm.get(control)?.touched && registerForm.get(control)?.dirty){
-            <span class="text-sm ml-2 text-[red]">password mismatch</span> <!-- add to constants -->
+            <span class="text-sm ml-2 text-red-500">password mismatch</span> <!-- add to constants -->
           }
         </div>
       }
@@ -140,12 +140,12 @@
             <input pInputText [id]="control" type="text" class="w-full" [formControlName]="control" maxlength="100"/>
             <label [for]="control">{{content[control+'Label'].title}}
               @if(registerForm.get(control)?.hasValidator(Validators.required)){
-              <span class="text-[red]">*</span>
+              <span class="text-red-500">*</span>
               }
             </label>
           </p-floatlabel>
           @if(registerForm.get(control)?.touched && registerForm.get(control)?.dirty && registerForm.get(control)?.invalid){
-            <span class="text-sm ml-2 mt-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+            <span class="text-sm ml-2 mt-2 text-red-500">{{content['requiredErrorMessage'].title}}</span>
           }
         </div>
       }
