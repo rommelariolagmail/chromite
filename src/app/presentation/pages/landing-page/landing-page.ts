@@ -7,6 +7,7 @@ import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { MenuModule } from 'primeng/menu';
+import { NgTemplateOutlet } from '@angular/common';
 
 interface informationCard {
   imagePath: string;
@@ -16,7 +17,7 @@ interface informationCard {
 @Component({
   selector: 'app-landing-page',
   templateUrl: './landing-page.html',
-  imports: [LoginRegister, NgOptimizedImage, ImageModule, RouterModule, ButtonModule, CardModule, MenuModule],
+  imports: [LoginRegister, NgOptimizedImage, ImageModule, RouterModule, ButtonModule, CardModule, MenuModule, NgTemplateOutlet],
   styleUrls: ['./landing-page.scss'],
   providers: [],
 })
