@@ -10,17 +10,19 @@
   (onHide)="resetForms()">
   @if(activeForm === 'login') {
   <div [formGroup]="loginForm" class="flex flex-col gap-4 mt-2">
-    @for(control of loginFormControlNameList; track control){
     <div>
       <p-floatlabel variant="on">
-        <input pInputText [id]="control" type="text" class="w-full" [formControlName]="control" />
-        <label [for]="control">{{content[control+'Label'].title}}</label>
-      </p-floatlabel>
-      @if(loginForm.get(control)?.touched && loginForm.get(control)?.invalid){
-      <p-message severity="error" variant="simple" size="small">{{content['requiredErrorMessage'].title}}</p-message>
-      }
+        <input pInputText id="emailOrUserName" type="text" class="w-full" formControlName="emailOrUserName" />
+        <label for="emailOrUserName">{{content['emailOrUserNameLabel'].title}}</label>
+      </p-floatlabel> 
     </div>
-    }
+    
+    <div>
+      <p-floatlabel variant="on"> 
+        <p-password fluid feedback="false" formControlName="password" [toggleMask]="true" />
+        <label for="password">{{content['passwordLabel'].title}}</label>
+      </p-floatlabel>
+    </div>
     <div class="flex items-center justify-between">
       <div class="flex items-center">
         <p-checkbox formControlName="rememberMe" id="rememberMe" binary class="mr-2"></p-checkbox>
@@ -32,8 +34,9 @@
     <button pButton class="w-full" [disabled]="loginForm.invalid" (click)="login()">
       <span pButtonLabel>{{content['signInLabel'].title}}</span>
     </button>
-    <p (click)="showDialog('register')">{{content['signUpLabel'].title}} <span
-        class="text-primary cursor-pointer">{{content['signUpLabel'].content}}</span></p>
+    <p>{{content['signUpLabel'].title}} 
+      <span (click)="showDialog('register')" class="text-primary cursor-pointer">{{content['signUpLabel'].content}}</span>
+      </p>
   </div>
   } @else {
   <div [formGroup]="registerForm" class="flex flex-col gap-4 mt-2">
@@ -81,22 +84,67 @@
               }
             </label>
           </p-iconfield>
-          @if(registerForm.get(control)?.touched && registerForm.get(control)?.invalid){
+          @if(registerForm.get(control)?.touched && registerForm.get(control)?.dirty &&registerForm.get(control)?.invalid){
             <span class="text-sm ml-2 mt-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
           }
         </p-floatlabel>
       }
+      @else if(control === 'password'){
+        <div>
+          <p-floatlabel variant="on"> 
+            <p-password [id]="control" fluid  [toggleMask]="true" [formControlName]="control"  promptLabel=" ">
+              @if(control === 'password') { 
+              <ng-template #footer> 
+                <ul class="pl-2 my-0 leading-normal">
+                  <li>At least one lowercase</li>
+                  <li>At least one uppercase</li>
+                  <li>At least one numeric</li>
+                  <li>Minimum 8 characters</li>
+                </ul>
+              </ng-template>
+              }
+            </p-password>
+            <label [for]="control">{{content[control+'Label'].title}} 
+              @if(registerForm.get(control)?.hasValidator(Validators.required)){
+              <span class="text-[red]">*</span>
+              }
+            </label>
+          </p-floatlabel>
+          @if(registerForm.get(control)?.touched && registerForm.get(control)?.dirty && registerForm.get(control)?.invalid){
+            <span class="text-sm ml-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+          }
+        </div>
+      }
+      @else if(control === 'confirmPassword'){
+        <div>
+          <p-floatlabel variant="on"> 
+            <p-password [id]="control" [feedback]="false" fluid  [toggleMask]="true" [formControlName]="control"/>
+            <label [for]="control">{{content[control+'Label'].title}} 
+              @if(registerForm.get(control)?.hasValidator(Validators.required)){
+              <span class="text-[red]">*</span>
+              }
+            </label>
+          </p-floatlabel>
+          @if(registerForm.get(control)?.touched && registerForm.get(control)?.dirty && registerForm.get(control)?.invalid){
+            <span class="text-sm ml-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
+          }
+          @if(control === 'confirmPassword' && registerForm.get(control)?.value !== registerForm.get('password')?.value &&
+           registerForm.get(control)?.touched && registerForm.get(control)?.dirty){
+            <span class="text-sm ml-2 text-[red]">password mismatch</span> <!-- add to constants -->
+          }
+        </div>
+      }
       @else{
         <div>
           <p-floatlabel variant="on">
-            <input pInputText [id]="control" type="text" class="w-full" [formControlName]="control" />
+            <input pInputText [id]="control" type="text" class="w-full" [formControlName]="control" maxlength="100"/>
             <label [for]="control">{{content[control+'Label'].title}}
               @if(registerForm.get(control)?.hasValidator(Validators.required)){
               <span class="text-[red]">*</span>
               }
             </label>
           </p-floatlabel>
-          @if(registerForm.get(control)?.touched && registerForm.get(control)?.invalid){
+          @if(registerForm.get(control)?.touched && registerForm.get(control)?.dirty && registerForm.get(control)?.invalid){
             <span class="text-sm ml-2 mt-2 text-[red]">{{content['requiredErrorMessage'].title}}</span>
           }
         </div>
@@ -112,8 +160,11 @@
     <button pButton class="w-full" [disabled]="registerForm.invalid" (click)="register()">
       <span pButtonLabel>{{content['registerButtonLabel'].title}}</span>
     </button>
-    <p (click)="showDialog('login')">{{content['alreadyHaveAnAccountLabel'].title}} <span
-        class="text-primary cursor-pointer">{{content['alreadyHaveAnAccountLabel'].content}}</span></p>
+    <p>{{content['alreadyHaveAnAccountLabel'].title}} 
+      <span (click)="showDialog('login')" class="text-primary cursor-pointer">
+        {{content['alreadyHaveAnAccountLabel'].content}}
+      </span>
+    </p>
   </div>
   }
 </p-dialog>

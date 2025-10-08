@@ -70,6 +70,9 @@ export class LoginRegister implements OnInit {
     this.registerForm.valueChanges.subscribe((value) => {
       console.log(value);
     })
+    this.loginForm.valueChanges.subscribe((value) => {
+      console.log(value);
+    })
   }
 
   login() {
@@ -83,9 +86,9 @@ export class LoginRegister implements OnInit {
     this.loginUserHandler.loginUser(query).subscribe((result: any) => {
       // 2. process the response
       console.log(result);
-      localStorage.setItem('token', '1q2w3e4r5t6y7u8i9o0p'); //this is for testing only.
-      this.router.navigate(['/']);
     });
+    localStorage.setItem('token', '1q2w3e4r5t6y7u8i9o0p'); //this is for testing only.
+    this.router.navigate(['/']);
   }
 
   register() {
