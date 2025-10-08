@@ -11,6 +11,7 @@ import { RegisterQuery } from '../../../application/queries/register.query';
 import { RegisterUserHandler } from '../../../application/handlers/user/register-user.handler';
 import { IMAGES_LIST } from '../../../domain/constants/img-list.constants';
 import { PRIME_NG_IMPORTS } from '../../../shared/prime-ng-imports';
+import { AuthService } from '../service/auth.service';
 
 interface Country {
   name: string;
@@ -28,6 +29,7 @@ export class LoginRegister implements OnInit {
   private router: Router = inject(Router);
   private loginUserHandler = inject(LoginUserHandler);
   private registerUserHandler = inject(RegisterUserHandler);
+  private authService = inject(AuthService);
 
   Validators = Validators;
   content = CONTENT_LIST;
@@ -76,18 +78,19 @@ export class LoginRegister implements OnInit {
   }
 
   login() {
-    const query: LoginQuery = {
-      email: this.loginForm.value.emailOrUserName || '',
-      password: this.loginForm.value.password || '',
-      rememberMe: this.loginForm.value.rememberMe || false
-    }
+    // const query: LoginQuery = {
+    //   email: this.loginForm.value.emailOrUserName || '',
+    //   password: this.loginForm.value.password || '',
+    //   rememberMe: this.loginForm.value.rememberMe || false
+    // }
 
-    // 1. make a graphQL request to the backend
-    this.loginUserHandler.loginUser(query).subscribe((result: any) => {
-      // 2. process the response
-      console.log(result);
-    });
-    localStorage.setItem('token', '1q2w3e4r5t6y7u8i9o0p'); //this is for testing only.
+    // // 1. make a graphQL request to the backend
+    // this.loginUserHandler.loginUser(query).subscribe((result: any) => {
+    //   // 2. process the response
+    //   console.log(result);
+    // });
+
+    this.authService.setToken('1q2w3e4r5t6y7u8i9o0p'); //this is for testing only. 
     this.router.navigate(['/']);
   }
 
