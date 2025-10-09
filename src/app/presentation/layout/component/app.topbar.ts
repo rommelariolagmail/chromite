@@ -73,5 +73,6 @@ export class AppTopbar {
 
   toggleDarkMode() {
     this.layoutService.layoutConfig.update((state) => ({ ...state, darkTheme: !state.darkTheme }));
+    localStorage.setItem('darkTheme', this.layoutService.isDarkTheme() ? 'true' : 'false');
   }
 }

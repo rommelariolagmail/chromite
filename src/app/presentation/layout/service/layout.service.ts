@@ -78,16 +78,17 @@ export class LayoutService {
 
   private initialized = false;
 
-  constructor() {
+  constructor() { 
+    let darkTheme = localStorage.getItem('darkTheme'); 
+    if(darkTheme === 'true'){ 
+      this.layoutConfig.update((state) => ({ ...state, darkTheme: true })); 
+    }
+
     effect(() => {
       const config = this.layoutConfig();
       if (config) {
         this.onConfigUpdate();
       }
-    });
-
-    effect(() => {
-      const config = this.layoutConfig();
 
       if (!this.initialized || !config) {
         this.initialized = true;

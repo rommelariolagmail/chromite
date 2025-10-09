@@ -66,7 +66,7 @@ import { LayoutService } from '../service/layout.service';
       transition('collapsed <=> expanded', animate('400ms cubic-bezier(0.86, 0, 0.07, 1)'))
     ])
   ],
-  providers: [LayoutService]
+  // providers: [LayoutService] why are you here?????
 })
 export class AppMenuitem {
   @Input() item!: MenuItem;
