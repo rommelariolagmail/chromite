@@ -1,22 +1,23 @@
-<div class="bg-surface-200 dark:!bg-surface-950">
+<div class="bg-merino-200 dark:!bg-merino-950">
   <div class="p-4 flex justify-between items-center overflow-hidden gap-4 max-w-[1080px] m-auto">
     <img [ngSrc]="IMAGES_LIST.mobileLogo" alt="mobile brand logo" height="60" width="60"
       class="block sm:hidden !max-h-[60px]" priority>
-    <img [ngSrc]="IMAGES_LIST.desktopLogo" alt="desktop brand logo" height="60" width="200"
+    <img [ngSrc]="IMAGES_LIST.desktopLogo" alt="desktop brand logo" height="60" width="125"
       class="hidden sm:block !max-h-[60px]" priority>
     <app-login-register></app-login-register>
   </div>
   <div class="bg-black landing-page__hero">
     <div class="m-auto p-4 max-w-[1080px]">
+      <p class="text-white">{{ heroBannerGreeting }}</p>
       @for(item of heroBannerContent; track $index){
-      <p class="text-primary">{{ item }}</p>
+      <p class="text-white">{{ item }}</p>
       }
-      <button pButton class="text-primary" (click)="openLoginModal()"> Join Now </button> <!-- Add this to content list -->
+      <button pButton class="!border-0 !bg-[image:var(--gradient-button)]" (click)="openLoginModal()"> Join Now </button> <!-- Add this to content list -->
     </div>
   </div>
   <div class="max-w-[1080px] m-auto p-4">
 
-    <div class="card">
+    <p-card class="!bg-merino-100 mb-4">
       <div class="flex flex-col md:flex-row justify-center items-center gap-6">
         <img [ngSrc]="IMAGES_LIST.landingPageWork" height="100" width="100" alt="Some Image"
           class="w-full !max-w-[400px]" />
@@ -29,12 +30,12 @@
             business plan for you.</p> <!-- Add this to content list, then update the styling -->
         </section>
       </div>
-    </div>
+    </p-card>
 
     <div class="flex flex-col md:flex-row gap-4 mb-4">
       <div class="flex flex-col lg:flex-row gap-4 flex-1">
         @for(card of cardList.slice(0, 2); track $index) {
-        <p-card class="flex-1 text-center">
+        <p-card class="flex-1 text-center !bg-merino-100">
           <p class="text-center"> {{ card.title }} </p>
           <p class="!mb-0 text-center"> {{ card.content }} </p>
         </p-card>
@@ -42,7 +43,7 @@
       </div>
       <div class="flex flex-col lg:flex-row gap-4 flex-1">
         @for(card of cardList.slice(2,4); track $index) {
-        <p-card class="flex-1 text-center">
+        <p-card class="flex-1 text-center !bg-merino-100">
           <p class="text-center"> {{ card.title }} </p>
           <p class="!mb-0 text-center"> {{ card.content }} </p>
         </p-card>
@@ -50,52 +51,60 @@
       </div>
     </div>
 
-    <div class="card flex flex-col md:flex-row !rounded-xl !bg-surface-100 dark:!bg-surface-900 !p-4 gap-4"> <!-- change the bg color for dark mode later! -->
+    <div class="card flex flex-col md:flex-row !rounded-xl !bg-merino-100 dark:!bg-merino-900 !p-4 gap-4"> <!-- change the bg color for dark mode later! -->
       <!-- Sidebar (First Child) -->
-      <p-card class="md:w-2/6 !bg-surface-0 dark:!bg-surface-800 !p-0 h-min">
+      <p-card class="md:w-2/6 !bg-merino-50 dark:!bg-merino-800 h-min">
         <!-- Sidebar content goes here -->
         <h2 class="font-bold !text-red-600 mb-4 text-center">Information</h2> <!-- Add this to content list, then update the styling -->
-         
-        <p-menu [model]="items"></p-menu>
+        <div class="flex flex-col gap-4">
+          
+          @for(item of items; track item) {
+            <div class="h-[2rem] flex items-center pl-3" [ngClass]="{'border-l-2 border-red-500': contentTitle === item.label}">
+              <span (click)="contentTitle = item.label" class="cursor-pointer" > 
+                <i [class]="item.icon + ' mr-2'"></i>{{item.label}}
+              </span>
+            </div>
+          }
+        </div>
       </p-card>
-
-      <!-- Main Content (Second Child) -->
-      <div class="md:w-4/6 !bg-surface-0 dark:!bg-surface-800 p-6"> <!-- change the bg color for dark mode later! -->
-         <!-- put dynamic content here-->
-          @switch (contentToDisplay) {
-            @case ('affiliateProgram') {
+      <div class="md:w-4/6 flex flex-col gap-4">
+        <p class="!mb-0">{{contentTitle}}</p>
+          <!-- Main Content (Second Child) -->
+          <!-- put dynamic content here-->
+          @switch (contentTitle) {
+            @case ('Affiliate Program') {
               <ng-container *ngTemplateOutlet="affiliate"></ng-container>
             }
-            @case ('linksAndCreative') {
+            @case ('Links And Creative') {
               <ng-container *ngTemplateOutlet="linksAndCreative"></ng-container>
             }
-            @case ('earnings') {
+            @case ('Earnings') {
               <ng-container *ngTemplateOutlet="earnings"></ng-container>
             }
-            @case ('commissions') {
+            @case ('Commissions') {
               <ng-container *ngTemplateOutlet="commissions"></ng-container>
             }
-            @case ('termsAndConditions') {
+            @case ('Terms & Conditions') {
               <ng-container *ngTemplateOutlet="termsAndConditions"></ng-container>
             }
           }
       </div>
     </div>
     <div class="max-w-[1080px] m-auto">
-      <div class="flex flex-col md:flex-row gap-4 mb-4">
-        <div class="card flex-1 !rounded-2xl">
+      <div class="flex flex-col md:flex-row items-start gap-4 mb-4">
+        <p-card class="flex-1 !rounded-2xl !bg-merino-100">
           <p class="text-red-950"> Contact Us </p>
           <p class="!mb-0"> description </p>
-        </div>
-        <div class="card flex-1 !rounded-2xl">
+        </p-card>
+        <p-card class="flex-1 !rounded-2xl !bg-merino-100">
           <p class="text-red-950"> Testimonials</p>
           <p class="!mb-0"> LuckyBoysCasino has quickly become one of our favorite partners over at CryptoCasinos. We're looking forward to a continued partnership!" </p>
           <p class="text-red-700"> cryptocasinos.com</p>
-        </div>
-      </div> 
+        </p-card>
+      </div>
     </div>
   </div>
-  <div class="bg-surface-400 dark:!bg-surface-600">
+  <div class="bg-merino-950 dark:!bg-merino-600">
     <div class="max-w-[1080px] m-auto p-4">
       <p>Footer content here</p>
     </div>
@@ -103,39 +112,37 @@
 </div>
 
 <ng-template #affiliate>
-  <!-- i need to make this dynamic, since this will come from the graphQL Request -->
-  <p>Affiliate Program</p>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
-    <p>What We Offer:</p>
-    <p>Becoming our affiliate today may be one of the best choices you will ever make!
-      Our affiliate partners program gives you access to one of India's leading online casino brands. 
-      We go the distance to guarantee our players satisfaction by offering them the widest range of live casino games, 
-      including Teen Patti, Andar Bahar, Live Roulette, Slots, and more from the world's leading game makers.</p>
+    <!-- i need to make this dynamic, since this will come from the graphQL Request -->
+    <p-card class="bg-merino-50! dark:!bg-merino-900">
+      <p>What We Offer:</p>
+      <p>Becoming our affiliate today may be one of the best choices you will ever make!
+        Our affiliate partners program gives you access to one of India's leading online casino brands. 
+        We go the distance to guarantee our players satisfaction by offering them the widest range of live casino games, 
+        including Teen Patti, Andar Bahar, Live Roulette, Slots, and more from the world's leading game makers.</p>
 
-    <p>Moreover, we provide the widest range of popular payment methods, 
-      to guarantee the highest conversion rates and player revenue.
-      BigJackCasino is available for your convenience on both desktop and mobile sites.</p>
-    <p>Sign up today and discover the power of promoting India's leading online casino brand.</p>
-  </div>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
-    <p>What We Offer:</p>
-    <ul class="list-disc list-inside">
-      <li class="mb-4 pl-4">Early Commission Payments</li>
-      <li class="mb-4 pl-4">High Conversion Rates</li>
-      <li class="mb-4 pl-4">High Player Value</li>
-      <li class="mb-4 pl-4">Lifetime Commission</li>
-      <li class="mb-4 pl-4">Daily Stats Reports</li>
-      <li class="mb-4 pl-4">Flexible Commission Plans</li>
-      <li class="mb-4 pl-4">Professional Marketing & Optimization Tools</li>
-      <li class="mb-4 pl-4">Personal Account Manager</li>
-    </ul>
-  </div>
+      <p>Moreover, we provide the widest range of popular payment methods, 
+        to guarantee the highest conversion rates and player revenue.
+        BigJackCasino is available for your convenience on both desktop and mobile sites.</p>
+      <p>Sign up today and discover the power of promoting India's leading online casino brand.</p>
+    </p-card>
+    <p-card class="bg-merino-50! dark:!bg-merino-900">
+      <p>What We Offer:</p>
+      <ul class="list-disc list-inside">
+        <li class="mb-4 pl-4">Early Commission Payments</li>
+        <li class="mb-4 pl-4">High Conversion Rates</li>
+        <li class="mb-4 pl-4">High Player Value</li>
+        <li class="mb-4 pl-4">Lifetime Commission</li>
+        <li class="mb-4 pl-4">Daily Stats Reports</li>
+        <li class="mb-4 pl-4">Flexible Commission Plans</li>
+        <li class="mb-4 pl-4">Professional Marketing & Optimization Tools</li>
+        <li class="mb-4 pl-4">Personal Account Manager</li>
+      </ul>
+    </p-card>
 </ng-template>
 
 <ng-template #linksAndCreative>
   <!-- i need to make this dynamic, since this will come from the graphQL Request -->
-  <p>Links and Creative Designs</p>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
+  <p-card class="bg-merino-50! dark:!bg-merino-900">
     <p>What We Offer:</p>
     <p>We equip you with a wide range of banners and landing pages that you may use at your discretion. 
       If you need a specific banner that doesn't appear in our pool, 
@@ -144,18 +151,17 @@
     <p>Our advanced and accurate management systems, 
       lets you tailor-make all your tracking links 
       to suit whatever your needs may be and keep track of user performance.</p> 
-  </div>
+  </p-card>
 
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
+  <p-card class="bg-merino-50! dark:!bg-merino-900">
     <p>Sample Banners:</p>
     <p>display pictures here</p>
-  </div>
+  </p-card>
 </ng-template>
 
 <ng-template #earnings>
   <!-- i need to make this dynamic, since this will come from the graphQL Request -->
-  <p>Earnings</p>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
+  <p-card class="bg-merino-50! dark:!bg-merino-900">
     <div class="md:w-[65%] w-full">
       <p>maximize your revenue</p>
       <p>At BigJackCasino, we offer flexible commission plans. 
@@ -163,8 +169,8 @@
       <p>We offer structured revenue share plans, as well as CPA, hybrids and Media deals. 
           For special deals please contact your personal account manager.</p>
     </div>
-  </div>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
+  </p-card>
+  <p-card class="bg-merino-50! dark:!bg-merino-900">
     <div class="md:w-[65%] w-full ml-auto">
       <p>maximize your revenue</p>
       <p>At BigJackCasino, we offer flexible commission plans. 
@@ -172,8 +178,8 @@
       <p>We offer structured revenue share plans, as well as CPA, hybrids and Media deals. 
           For special deals please contact your personal account manager.</p>
     </div>
-  </div>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
+  </p-card>
+  <p-card class="bg-merino-50! dark:!bg-merino-900">
     <div class="md:w-[65%] w-full">
       <p>maximize your revenue</p>
       <p>At BigJackCasino, we offer flexible commission plans. 
@@ -181,13 +187,12 @@
       <p>We offer structured revenue share plans, as well as CPA, hybrids and Media deals. 
           For special deals please contact your personal account manager.</p>
     </div>
-  </div>
+  </p-card>
 </ng-template>
 
 <ng-template #commissions>
   <!-- i need to make this dynamic, since this will come from the graphQL Request -->
-  <p>Commissions</p>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
+  <p-card class="bg-merino-50! dark:!bg-merino-900">
     <div class="md:w-[65%] w-full">
       <p>maximize your revenue</p>
       <p>At BigJackCasino, we offer flexible commission plans. 
@@ -195,8 +200,8 @@
       <p>We offer structured revenue share plans, as well as CPA, hybrids and Media deals. 
           For special deals please contact your personal account manager.</p>
     </div>
-  </div>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
+  </p-card>
+  <p-card class="bg-merino-50! dark:!bg-merino-900">
     <div class="md:w-[65%] w-full ml-auto">
       <p>maximize your revenue</p>
       <p>At BigJackCasino, we offer flexible commission plans. 
@@ -204,8 +209,8 @@
       <p>We offer structured revenue share plans, as well as CPA, hybrids and Media deals. 
           For special deals please contact your personal account manager.</p>
     </div>
-  </div>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
+  </p-card>
+  <p-card class="bg-merino-50! dark:!bg-merino-900">
     <div class="md:w-[65%] w-full">
       <p>maximize your revenue</p>
       <p>At BigJackCasino, we offer flexible commission plans. 
@@ -213,8 +218,8 @@
       <p>We offer structured revenue share plans, as well as CPA, hybrids and Media deals. 
           For special deals please contact your personal account manager.</p>
     </div>
-  </div>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
+  </p-card>
+  <p-card class="bg-merino-50! dark:!bg-merino-900">
     <div class="md:w-[65%] w-full ml-auto">
       <p>maximize your revenue</p>
       <p>At BigJackCasino, we offer flexible commission plans. 
@@ -222,8 +227,8 @@
       <p>We offer structured revenue share plans, as well as CPA, hybrids and Media deals. 
           For special deals please contact your personal account manager.</p>
     </div>
-  </div>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
+  </p-card>
+  <p-card class="bg-merino-50! dark:!bg-merino-900">
     <div class="md:w-[65%] w-full">
       <p>maximize your revenue</p>
       <p>At BigJackCasino, we offer flexible commission plans. 
@@ -231,8 +236,8 @@
       <p>We offer structured revenue share plans, as well as CPA, hybrids and Media deals. 
           For special deals please contact your personal account manager.</p>
     </div>
-  </div>
-  <div class="card p-4! bg-surface-200! dark:!bg-surface-900">
+  </p-card>
+  <p-card class="bg-merino-50! dark:!bg-merino-900">
     <div class="md:w-[65%] w-full ml-auto">
       <p>maximize your revenue</p>
       <p>At BigJackCasino, we offer flexible commission plans. 
@@ -240,13 +245,12 @@
       <p>We offer structured revenue share plans, as well as CPA, hybrids and Media deals. 
           For special deals please contact your personal account manager.</p>
     </div>
-  </div>
+  </p-card>
 </ng-template>
 
 <ng-template #termsAndConditions>
   <!-- i need to make this dynamic, since this will come from the graphQL Request -->
-  <p>Terms and Conditions</p>
-  <div class="card p-4!  bg-surface-200! dark:!bg-surface-900">
+  <p-card class=" bg-merino-50! dark:!bg-merino-900">
     The following is an agreement between BigJackCasino referred to below,
     ("BigJackCasino ", "us" or "we"), and the affiliate ("you"), 
     which contains the terms and conditions that apply to all members of the BigJackCasino affiliate program ("Agreement"). 
@@ -282,5 +286,5 @@
     2.5 Bidding on Brand Terms You may not purchase or register keywords, search terms or other identifiers for use in any search engine, portal, 
     sponsored advertising service or other search or referral service and which are identical or similar to any of BigJackCasino or otherwise include the word BigJackCasino or variations thereof, 
     or include metatag keywords on the Partner Site which are identical or similar to any of BigJackCasino trademarks. 
-     </div>
+  </p-card>
 </ng-template>

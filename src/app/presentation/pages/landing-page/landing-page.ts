@@ -6,8 +6,8 @@ import { ImageModule } from 'primeng/image';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
-import { MenuModule } from 'primeng/menu';
 import { NgTemplateOutlet } from '@angular/common';
+import { CommonModule } from '@angular/common';
 
 interface informationCard {
   imagePath: string;
@@ -17,7 +17,7 @@ interface informationCard {
 @Component({
   selector: 'app-landing-page',
   templateUrl: './landing-page.html',
-  imports: [LoginRegister, NgOptimizedImage, ImageModule, RouterModule, ButtonModule, CardModule, MenuModule, NgTemplateOutlet],
+  imports: [LoginRegister, NgOptimizedImage, ImageModule, RouterModule, ButtonModule, CardModule, NgTemplateOutlet, CommonModule],
   styleUrls: ['./landing-page.scss'],
   providers: [],
 })
@@ -25,43 +25,44 @@ export class LandingPageComponent implements OnInit {
 
   @ViewChild(LoginRegister) loginRegisterComponent!: LoginRegister;
   heroBannerContent: string[] = [];
+  heroBannerGreeting: string = "";
   cardList: informationCard[] = [];
   IMAGES_LIST = IMAGES_LIST;
-  contentToDisplay = 'affiliateProgram';
+  contentTitle = 'Affiliate Program';
   items = [
     {
       label: 'Affiliate Program',
       icon: 'pi pi-user', 
       command: () => {
-        this.contentToDisplay = 'affiliateProgram';
+        this.contentTitle = 'Affiliate Program';
       }
     },
     {
       label: 'Links And Creative',
       icon: 'pi pi-cog',
       command: () => {
-        this.contentToDisplay = 'linksAndCreative';
+        this.contentTitle = 'Links And Creative';
       }
     },
     {
       label: 'Earnings',
       icon: 'pi pi-cog', 
       command: () => {
-        this.contentToDisplay = 'earnings';
+        this.contentTitle = 'Earnings';
       }
     },
     {
       label: 'Commissions',
       icon: 'pi pi-gift',
       command: () => {
-        this.contentToDisplay = 'commissions';
+        this.contentTitle = 'Commissions';
       }
     },
     {
       label: 'Terms & Conditions',
       icon: 'pi pi-file',
       command: () => {
-        this.contentToDisplay = 'termsAndConditions';
+        this.contentTitle = 'Terms & Conditions';
       }
     }
   ];
@@ -75,6 +76,7 @@ export class LandingPageComponent implements OnInit {
   fetchData() {
     //make an api request because this labels are dynamic, for now just fake it
     let fakeResponse = {
+      heroBannerGreeting: 'Welcome To <Brand> Affiliates!',
       heroBannerContent: [
         '✓ Top Performing Brand',
         '✓ Get up to 500€ CPA',
@@ -106,7 +108,7 @@ export class LandingPageComponent implements OnInit {
       ]
     }
 
-
+    this.heroBannerGreeting = fakeResponse.heroBannerGreeting;
     this.heroBannerContent = fakeResponse.heroBannerContent;
     this.cardList = fakeResponse.cardList;
   }

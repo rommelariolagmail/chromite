@@ -1,9 +1,9 @@
 <!-- <app-floating-configurator /> -->
 
 <section class="flex gap-4">
-  <p-button label="Login" [raised]="true" severity="success" (click)="showDialog('login')" />
-  <p-button [label]="content['affiliateRegistrationLabel'].title" [raised]="true" severity="success"
-    (click)="showDialog('register')" />
+  <button pButton label="Login" [raised]="true" class="!border-red-700 !bg-[image:var(--gradient-button)]" (click)="showDialog('login')" ></button>
+  <button pButton [label]="content['affiliateRegistrationLabel'].title" [raised]="true" class="!border-0 !bg-[image:var(--gradient-button)]"
+    (click)="showDialog('register')" ></button>
 </section>
 <p-dialog [header]="activeForm === 'login' ? content['loginLabel'].title : content['affiliateRegistrationLabel'].title"
   [modal]="true" [(visible)]="visible" [draggable]="false" [style]="{ width: '450px', margin: '1rem' }"
@@ -29,13 +29,13 @@
         <label for="rememberMe">{{content['rememberMeLabel'].title}}</label>
       </div>
       <span
-        class="font-medium no-underline ml-2 text-right cursor-pointer text-primary">{{content['forgotPasswordLabel'].title}}</span>
+        class="font-medium no-underline ml-2 text-right cursor-pointer text-red-900">{{content['forgotPasswordLabel'].title}}</span>
     </div>
-    <button pButton class="w-full" [disabled]="loginForm.invalid" (click)="login()">
+    <button pButton class="w-full !border-red-700 !bg-[image:var(--gradient-button)]" [disabled]="loginForm.invalid" (click)="login()">
       <span pButtonLabel>{{content['signInLabel'].title}}</span>
     </button>
     <p>{{content['signUpLabel'].title}} 
-      <span (click)="showDialog('register')" class="text-primary cursor-pointer">{{content['signUpLabel'].content}}</span>
+      <span (click)="showDialog('register')" class="text-red-900 cursor-pointer">{{content['signUpLabel'].content}}</span>
       </p>
   </div>
   } @else {
@@ -154,14 +154,14 @@
     <div class="flex gap-2">
       <p-checkbox formControlName="termsAndCondition" [binary]="true" inputId="checkbox" />
       <label for="checkbox">{{content['termsAndConditionLabel'].title}} <a href="#"
-          class="text-primary">{{content['termsAndConditionLabel'].content}}</a></label>
+          class="text-red-900">{{content['termsAndConditionLabel'].content}}</a></label>
     </div>
 
-    <button pButton class="w-full" [disabled]="registerForm.invalid" (click)="register()">
+    <button pButton class="w-full !border-red-700 !bg-[image:var(--gradient-button)]" [disabled]="registerForm.invalid" (click)="register()">
       <span pButtonLabel>{{content['registerButtonLabel'].title}}</span>
     </button>
     <p>{{content['alreadyHaveAnAccountLabel'].title}} 
-      <span (click)="showDialog('login')" class="text-primary cursor-pointer">
+      <span (click)="showDialog('login')" class="text-red-900 cursor-pointer">
         {{content['alreadyHaveAnAccountLabel'].content}}
       </span>
     </p>

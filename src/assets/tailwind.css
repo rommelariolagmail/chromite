@@ -1,11 +1,30 @@
-@import 'tailwindcss';
-@import 'tailwindcss-primeui';
+@import "tailwindcss";
+@import "tailwindcss-primeui";
 @custom-variant dark (&:where(.app-dark, .app-dark *));
 
 @theme {
-    --breakpoint-sm: 576px;
-    --breakpoint-md: 768px;
-    --breakpoint-lg: 992px;
-    --breakpoint-xl: 1200px;
-    --breakpoint-2xl: 1920px;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1920px;
+
+  --color-merino-50: #FCFBF8;
+  --color-merino-100: #f9f6f1;
+  --color-merino-200: #f0ebe2;
+
+  
+  --color-merino-300: #ffffff;
+  --color-merino-400: #ffffff;
+  --color-merino-500: #ffffff;
+  --color-merino-600: #ffffff;
+  --color-merino-700: #ffffff;
+
+
+  --color-merino-800: #1A0907;
+  --color-merino-900: #33221F;
+  --color-merino-950: #1A0907;
+
+  
+  --gradient-button: linear-gradient(270deg, #C02C16 0%, #5D190F 100%);
 }
