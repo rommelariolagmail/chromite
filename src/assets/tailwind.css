@@ -2,6 +2,14 @@
 @import "tailwindcss-primeui";
 @custom-variant dark (&:where(.app-dark, .app-dark *));
 
+/* 
+  the --color-<name>-<value> syntax needs to stay inside the theme to be able to work in tailwind
+  because tailwind generates the classes based on these variable names.
+
+  1. you have to understand that we use primeNG for components
+  and we use tailwindcss for styling!
+  2. DO NOT LIMIT YOURSELF!
+*/
 @theme {
   --breakpoint-sm: 576px;
   --breakpoint-md: 768px;
@@ -27,4 +35,43 @@
 
   
   --gradient-button: linear-gradient(270deg, #C02C16 0%, #5D190F 100%);
+
+  --p-checkbox-checked-background: #dc2626; /* Tailwind red-600 */
+  --p-checkbox-checked-border-color: #dc2626;
+  --p-checkbox-icon-color: #fff;
 }
+
+/**
+ * PrimeUI custom theme colors
+ * https://primeng.org/theming
+ * 1. i dont know how to do this without !important.
+ * 2. the `--p-primary` and `--p-surface` are used by primeNG components
+ **/
+:root {
+  /* Primary scale */ 
+  /* Let our UI/UX give the color palette accordingly! this is just an example*/
+  --p-primary-50: #fbf5f5 !important;
+  --p-primary-100: #f7edec !important;
+  --p-primary-200: #efdedc !important;
+  --p-primary-300: #e2c3bf !important;
+  --p-primary-400: #d19f9b !important;
+  --p-primary-500: #bd7a76 !important;
+  --p-primary-600: #a65959 !important;
+  --p-primary-700: #8a4648 !important;
+  --p-primary-800: #743d40 !important;
+  --p-primary-900: #64373b !important;
+  --p-primary-950: #361b1c !important;
+  
+  --p-surface-0:   #ffffff !important;
+  --p-surface-50:  #f9fafb !important;
+  --p-surface-100: #f3f4f6 !important;
+  --p-surface-200: #e5e7eb !important;
+  --p-surface-300: #d1d5db !important;
+  --p-surface-400: #9ca3af !important;
+  --p-surface-500: #6b7280 !important;
+  --p-surface-600: #4b5563 !important;
+  --p-surface-700: #374151 !important;
+  --p-surface-800: #1f2937 !important;
+  --p-surface-900: #111827 !important;
+  --p-surface-950: #0b0b0c !important;
+} 
